@@ -78,7 +78,7 @@ const pages = {
         <div class="hero-details">
           <div><p>${t('Technology, Product &amp; Delivery', 'التقنية والمنتجات وتسليم المشاريع')}</p><span>${t('Riyadh, Saudi Arabia', 'الرياض، السعودية')}</span></div>
           <a class="hero-work-link" href="#selected-work" aria-label="${t('Explore my work', 'استعرض أعمالي')}"><span aria-hidden="true">↓</span></a>
-          ${languageLink('/', ar)}
+          ${languageLink('/', ar, false)}
         </div>
       </section>
       <section class="wrap intro" aria-labelledby="intro-heading" data-reveal>
@@ -172,13 +172,13 @@ const welcome = `
     <p class="welcome-word" aria-hidden="true" lang="ar" dir="rtl">أهلًا</p>
   </section>`;
 
-function languageLink(path, ar) {
+function languageLink(path, ar, showLabel = true) {
   return `<a class="language-link" href="${localized(path, !ar)}" hreflang="${ar ? 'en' : 'ar'}"
     aria-label="${ar ? 'عرض الموقع باللغة الإنجليزية' : 'View site in Arabic'}">
     <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
       <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/>
       <path d="M3 12h18M5 7.5h14M5 16.5h14"/>
-    </svg><span lang="${ar ? 'en' : 'ar'}">${ar ? 'EN' : 'عربي'}</span></a>`;
+    </svg>${showLabel ? `<span lang="${ar ? 'en' : 'ar'}">${ar ? 'EN' : 'عربي'}</span>` : ''}</a>`;
 }
 
 export function layout(page, path) {
@@ -201,7 +201,7 @@ export function layout(page, path) {
   <meta property="og:title" content="${page.title} | ${t('Nawaf Alshehri','نواف الشهري')}">
   <meta property="og:description" content="${page.description}">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="${home ? '#1c1d20' : '#ffffff'}">
   <title>${page.title} | ${t('Nawaf Alshehri','نواف الشهري')}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   ${home ? `<script>${welcomeInit}</script>` : ''}
