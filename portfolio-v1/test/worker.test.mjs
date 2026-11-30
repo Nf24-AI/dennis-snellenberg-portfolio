@@ -67,6 +67,6 @@ test('welcome intro is home-only and hidden until progressively enabled', async 
   assert.ok(response.headers.get('Content-Security-Policy').includes(`'sha256-${hash}'`));
   assert.match(home, /class="welcome-screen" aria-label="Welcome" hidden/);
   assert.match(home, /lang="ar" dir="rtl">أهلًا/);
-  assert.match(home, /button[^>]*>Skip intro<\/button>/);
+  assert.doesNotMatch(home, /Skip intro/);
   assert.doesNotMatch(await fetch('/about').text(), /class="welcome-screen"/);
 });

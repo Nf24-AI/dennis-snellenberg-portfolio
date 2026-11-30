@@ -41,9 +41,11 @@ if (welcome && root.hasAttribute('data-welcome')) {
     { text: 'مرحبًا', lang: 'ar', dir: 'rtl' },
     { text: 'حيّاك', lang: 'ar', dir: 'rtl' },
   ];
-  const frameDuration = 340;
+  const firstFrameDuration = 900;
+  const nextFrameDuration = 150;
+  const finalFrameDuration = 350;
+  const curtainDuration = 800;
   const content = [...document.querySelectorAll('body > :is(.skip, header, main, footer)')];
-  const skip = welcome.querySelector('.welcome-skip');
   const timers = [];
   let exitTimer;
 
@@ -51,24 +53,15 @@ if (welcome && root.hasAttribute('data-welcome')) {
     if (welcome.hidden) return;
     timers.forEach(clearTimeout);
     clearTimeout(exitTimer);
-    const restoreFocus = welcome.contains(document.activeElement);
     root.removeAttribute('data-welcome');
     welcome.hidden = true;
     for (const element of content) element.inert = false;
-    document.removeEventListener('keydown', escapeIntro);
     window.removeEventListener('pagehide', finish);
     reduceMotion.removeEventListener('change', finish);
-    if (restoreFocus) document.querySelector('main').focus({ preventScroll: true });
-  }
-
-  function escapeIntro(event) {
-    if (event.key === 'Escape') finish();
   }
 
   welcome.hidden = false;
   for (const element of content) element.inert = true;
-  skip.addEventListener('click', finish, { once: true });
-  document.addEventListener('keydown', escapeIntro);
   window.addEventListener('pagehide', finish, { once: true });
   reduceMotion.addEventListener('change', finish, { once: true });
 
@@ -80,12 +73,12 @@ if (welcome && root.hasAttribute('data-welcome')) {
       next.lang = frame.lang;
       next.dir = frame.dir;
       word.replaceWith(next);
-    }, (index + 1) * frameDuration));
+    }, firstFrameDuration + index * nextFrameDuration));
   }
 
   timers.push(setTimeout(() => {
     root.removeAttribute('data-welcome');
     welcome.classList.add('is-leaving');
-    exitTimer = setTimeout(finish, 400);
-  }, (frames.length + 1) * frameDuration));
+    exitTimer = setTimeout(finish, curtainDuration);
+  }, firstFrameDuration + (frames.length - 1) * nextFrameDuration + finalFrameDuration));
 }

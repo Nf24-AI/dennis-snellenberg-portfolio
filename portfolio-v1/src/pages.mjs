@@ -134,10 +134,6 @@ const welcome = `
   <section class="welcome-screen" aria-label="Welcome" hidden>
     <p class="welcome-signature" aria-hidden="true">Nawaf Alshehri</p>
     <p class="welcome-word" aria-hidden="true" lang="ar" dir="rtl">أهلًا</p>
-    <div class="welcome-bottom">
-      <div class="welcome-progress" aria-hidden="true"></div>
-      <button class="welcome-skip" type="button">Skip intro</button>
-    </div>
   </section>`;
 
 export function layout(page, path) {
@@ -155,7 +151,7 @@ export function layout(page, path) {
   <meta property="og:title" content="${page.title} | Nawaf Alshehri">
   <meta property="og:description" content="${page.description}">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#eeebe3">
+  <meta name="theme-color" content="#ffffff">
   <title>${page.title} | Nawaf Alshehri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   ${path === '/' ? `<script>${welcomeInit}</script>` : ''}
@@ -164,6 +160,7 @@ export function layout(page, path) {
 </head>
 <body>
   ${path === '/' ? welcome : ''}
+  <div class="route-curtain" aria-hidden="true"></div>
   <a href="#main" class="skip">Skip to content</a>
   <header class="masthead"><a class="brand" href="/" aria-label="NA. — Nawaf Alshehri home">NA<span>.</span></a><nav aria-label="Main navigation">${nav}</nav></header>
   <main id="main" tabindex="-1">${page.body}</main>
