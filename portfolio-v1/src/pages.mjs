@@ -205,6 +205,7 @@ export function layout(page, path) {
   <title>${page.title} | ${t('Nawaf Alshehri','نواف الشهري')}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   ${home ? `<script>${welcomeInit}</script>` : ''}
+  ${ar ? '<link rel="preload" href="/fonts/plex-arabic-500.woff2" as="font" type="font/woff2" crossorigin>' : ''}
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
 </head>
