@@ -185,8 +185,8 @@ nav a:is(:hover,[aria-current]) { text-decoration: underline; text-underline-off
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
   .hero h1 { animation: arrive .65s var(--ease) both; }
   .hero-media img { animation: image-arrive 1.05s var(--ease) both; }
-  .scroll-ready [data-reveal] { transition: translate .62s var(--ease), opacity .62s var(--ease); }
-  .scroll-ready [data-reveal]:not(.is-visible):not(:focus-within) { translate: 0 1.5rem; opacity: .78; }
+  .scroll-ready [data-reveal] { transition: translate .62s var(--ease); }
+  .scroll-ready [data-reveal]:not(.is-visible):not(:focus-within) { translate: 0 1.5rem; }
   @keyframes arrive { from { transform: translateY(.8rem); opacity: .5; } }
   @keyframes image-arrive { from { transform: scale(1.08); opacity: .35; } }
 }
