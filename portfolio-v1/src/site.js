@@ -85,28 +85,47 @@ if (welcome && root.hasAttribute('data-welcome')) {
 
 
 const menu = document.querySelector('.site-menu');
-document.addEventListener('click', event => {
-  if (menu.open && !menu.contains(event.target)) menu.open = false;
+const menuToggle = document.querySelector('.menu-toggle');
+let menuCloseTimer;
+
+function resetMenu() {
+  clearTimeout(menuCloseTimer);
+  menu.classList.remove('is-closing');
+  menu.close();
+}
+
+function closeMenu() {
+  if (!menu.open || menu.classList.contains('is-closing')) return;
+  if (reduceMotion.matches) {
+    resetMenu();
+    return;
+  }
+  menu.classList.add('is-closing');
+  menuCloseTimer = setTimeout(resetMenu, 360);
+}
+
+menuToggle.hidden = false;
+if ('IntersectionObserver' in window) {
+  const watchHeader = new IntersectionObserver(([header]) => {
+    menuToggle.classList.toggle('is-floating', !header.isIntersecting);
+  });
+  watchHeader.observe(document.querySelector('.masthead'));
+}
+menuToggle.addEventListener('click', () => { menu.showModal(); });
+menu.querySelector('.menu-close').addEventListener('click', closeMenu);
+menu.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeMenu();
 });
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !menu.open) return;
-  menu.open = false;
-  menu.querySelector('summary').focus();
+menu.addEventListener('click', event => {
+  if (event.target === menu) closeMenu();
 });
-window.addEventListener('pagehide', () => { menu.open = false; });
+window.addEventListener('pagehide', resetMenu);
 
 const hero = document.querySelector('.hero');
 if (hero) {
-  const motion = hero.querySelector('.hero-motion');
   const canMoveName = matchMedia('(prefers-reduced-motion: no-preference)');
-  const syncMotion = () => {
-    hero.classList.toggle('motion-ready', canMoveName.matches);
-    motion.hidden = !canMoveName.matches;
-  };
-  motion.addEventListener('click', () => {
-    const paused = hero.classList.toggle('motion-paused');
-    motion.setAttribute('aria-label', paused ? 'Play name animation' : 'Pause name animation');
-  });
+  const syncMotion = () => hero.classList.toggle('motion-ready', canMoveName.matches);
   canMoveName.addEventListener('change', syncMotion);
   syncMotion();
 }

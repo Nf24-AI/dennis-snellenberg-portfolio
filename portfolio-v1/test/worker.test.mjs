@@ -83,3 +83,34 @@ test('home provides both portrait crops and serves valid WebP', async () => {
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
   }
 });
+
+test('profile sections and the corresponding Arabic pages are served', async () => {
+  for (const [route, english, arabic] of [
+    ['/experience', 'Professional experience', 'الخبرة المهنية'],
+    ['/education', 'Education & certificates', 'المؤهلات والشهادات'],
+    ['/courses', 'Courses', 'الدورات'],
+    ['/work/atlas', 'Atlas Virtual Company', 'أطلس للشركات الافتراضية'],
+  ]) {
+    const en = fetch(route);
+    const ar = fetch('/ar' + route);
+    assert.equal(en.status, 200);
+    assert.equal(ar.status, 200);
+    assert.match(await en.text(), new RegExp(english));
+    const body = await ar.text();
+    assert.match(body, /<html lang="ar" dir="rtl">/);
+    assert.match(body, new RegExp(arabic));
+    assert.ok(body.includes('href="' + route + '" hreflang="en"'));
+  }
+});
+
+test('language controls and accessible dialog are on both home pages', async () => {
+  for (const route of ['/', '/ar']) {
+    const home = await fetch(route).text();
+    assert.match(home, /<dialog class="site-menu"/);
+    assert.equal(home.includes('Pause name animation'), false);
+    assert.ok(home.includes('href="' + (route === '/' ? '/ar' : '/') + '" hreflang='));
+  }
+  const missing = fetch('/ar/missing');
+  assert.equal(missing.status, 404);
+  assert.match(await missing.text(), /الصفحة غير موجودة/);
+});

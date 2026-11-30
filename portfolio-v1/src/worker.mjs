@@ -23,7 +23,7 @@ export default {
     const pathname = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
     const found = Object.hasOwn(responses, pathname);
     // Let crawlers see the noindex directive while keeping the staging URL out of search.
-    const [type, body] = found ? responses[pathname] : notFound;
+    const [type, body] = found ? responses[pathname] : pathname.startsWith('/ar/') ? arabicNotFound : notFound;
     headers.set('Content-Type', type);
     headers.set('Cache-Control', type.startsWith('text/html') ? 'no-store' : 'public, max-age=300');
     const payload = request.method === 'HEAD' ? null : body;

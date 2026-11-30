@@ -1,3 +1,5 @@
+import { arabicProjects, profilePages, sections } from './copy.mjs';
+
 const profile = 'https://github.com/Nf24-AI';
 const projects = [
   {
@@ -36,86 +38,112 @@ const projects = [
   },
 ];
 
+const localized = (path, ar) => ar ? '/ar' + (path === '/' ? '' : path) : path;
+
+function primaryLink(path, label) {
+  return `<a class="action" href="${path}">${label}</a>`;
+}
+
+function makePages(ar) {
+const t = (en, arabic) => ar ? arabic : en;
+const entries = projects.map(project => ar ? { ...project, ...arabicProjects[project.slug] } : project);
+
 function projectList(heading = 'h3') {
-  return '<div class="projects">' + projects.map(p => `
-    <article class="project" data-reveal><a href="/work/${p.slug}" class="project-link">
+  return '<div class="projects">' + entries.map(p => `
+    <article class="project" data-reveal><a href="${localized('/work/' + p.slug, ar)}" class="project-link">
       <div class="project-art ${p.slug}" aria-hidden="true">${p.visual}</div>
       <div class="project-caption"><div><${heading}>${p.name}</${heading}><p>${p.category}</p></div></div>
       <p class="project-description">${p.summary}</p>
     </a></article>`).join('') + '</div>';
 }
 
-function primaryLink(path, label) {
-  return `<a class="action" href="${path}">${label}</a>`;
-}
-
 const pages = {
   '/': {
-    title: 'Technology, product & delivery',
-    description: 'Nawaf Alshehri’s portfolio of technology, digital products and project delivery.',
+    title: t('Technology, product & delivery', 'التقنية والمنتجات وتسليم المشاريع'),
+    description: t('Nawaf Alshehri’s portfolio of technology, digital products and project delivery.', 'ملف نواف الشهري المهني في التقنية والمنتجات الرقمية وتسليم المشاريع.'),
     body: `
       <section class="hero" aria-labelledby="hero-title">
         <picture class="hero-media">
           <source media="(max-width: 730px), (max-aspect-ratio: 1/1)" srcset="/portrait-mobile.webp" width="941" height="1672">
-          <img src="/portrait-desktop.webp" alt="Portrait of Nawaf Alshehri in a Saudi shemagh and white thobe" width="1672" height="941" fetchpriority="high">
+          <img src="/portrait-desktop.webp" alt="${t('Portrait of Nawaf Alshehri in Saudi attire', 'صورة نواف الشهري بالثوب والشماغ السعودي')}" width="1672" height="941" fetchpriority="high">
         </picture>
         <div class="hero-copy">
-          <h1 id="hero-title">Nawaf <span>Alshehri<span class="period">.</span></span></h1>
+          <h1 id="hero-title">${t('Nawaf Alshehri', 'نواف الشهري')}<span class="period">.</span></h1>
         </div>
         <div class="hero-marquee" aria-hidden="true">
           <div class="hero-name-track">
-            <span>Nawaf Alshehri <i></i></span><span>Nawaf Alshehri <i></i></span><span>Nawaf Alshehri <i></i></span>
+            ${Array.from({length: 3}, () => `<span>${t('Nawaf Alshehri','نواف الشهري')} <i></i></span>`).join('')}
           </div>
         </div>
         <div class="hero-details">
-          <div><p>Technology, Product &amp; Delivery</p><span>Riyadh, Saudi Arabia</span></div>
-          <a class="hero-work-link" href="#selected-work" aria-label="Explore my work"><span aria-hidden="true">↓</span></a>
-          <button class="hero-motion" type="button" aria-label="Pause name animation" hidden><span aria-hidden="true"></span></button>
+          <div><p>${t('Technology, Product &amp; Delivery', 'التقنية والمنتجات وتسليم المشاريع')}</p><span>${t('Riyadh, Saudi Arabia', 'الرياض، السعودية')}</span></div>
+          <a class="hero-work-link" href="#selected-work" aria-label="${t('Explore my work', 'استعرض أعمالي')}"><span aria-hidden="true">↓</span></a>
+          ${languageLink('/', ar)}
         </div>
       </section>
       <section class="wrap intro" aria-labelledby="intro-heading" data-reveal>
-        <h2 id="intro-heading">About me</h2><div><p>I work where business requirements, engineering decisions, and customer needs meet.</p>${primaryLink('/about', 'More about me')}</div>
+        <h2 id="intro-heading">${t('About me', 'نبذة عني')}</h2><div><p>${t('I work where business requirements, engineering decisions, and customer needs meet.', 'أعمل عند نقطة التقاء متطلبات الأعمال والقرارات التقنية واحتياجات العملاء.')}</p>${primaryLink(localized('/about', ar), t('More about me', 'المزيد عني'))}</div>
       </section>
-      <section class="wrap work-section" id="selected-work" aria-labelledby="selected"><div class="section-head" data-reveal><h2 id="selected">Selected work</h2><a href="/work">View all projects</a></div>${projectList()}</section>`,
+      <section class="wrap work-section" id="selected-work" aria-labelledby="selected"><div class="section-head" data-reveal><h2 id="selected">${t('Selected work', 'أعمال مختارة')}</h2><a href="${localized('/work', ar)}">${t('View all projects', 'عرض جميع المشاريع')}</a></div>${projectList()}</section>`,
   },
   '/about': {
-    title: 'About',
-    description: 'Nawaf Alshehri is based in Riyadh and works across technology, product delivery, business analysis and integrations.',
+    title: t('About', 'نبذة عني'),
+    description: t('Nawaf Alshehri is based in Riyadh and works across technology, product delivery, business analysis and integrations.', 'نواف الشهري، أعمل في الرياض على التقنية وتسليم المنتجات وتحليل الأعمال والتكاملات.'),
     body: `
-      <section class="wrap inside"><p class="kicker">About / Nawaf Alshehri</p><h1>From requirements to delivery<span class="period">.</span></h1><p class="lede">I work where business requirements, engineering decisions, and customer needs meet.</p></section>
-      <section class="wrap facts" aria-label="Professional background">
-        <div><h2>How I work</h2><p>I translate business requirements into clear delivery decisions, coordinate API integrations, and validate that workflows behave as intended before launch.</p></div>
-        <div><h2>Education</h2><p>Bachelor’s degree in Computer Science.</p></div>
-        <div><h2>Focus areas</h2><ul><li>Technical project and product delivery</li><li>Business analysis and API integrations</li><li>Digital transformation and applied AI</li></ul></div>
+      <section class="wrap inside"><p class="kicker">${t('About / Nawaf Alshehri', 'نبذة / نواف الشهري')}</p><h1>${t('From requirements to delivery', 'من المتطلبات إلى التسليم')}<span class="period">.</span></h1><p class="lede">${t('I work where business requirements, engineering decisions, and customer needs meet.', 'أعمل عند نقطة التقاء متطلبات الأعمال والقرارات التقنية واحتياجات العملاء.')}</p></section>
+      <section class="wrap facts" aria-label="${t('Professional background', 'الخلفية المهنية')}">
+        <div><h2>${t('How I work', 'كيف أعمل')}</h2><p>${t('I translate business requirements into clear delivery decisions, coordinate API integrations, and validate that workflows behave as intended before launch.', 'أحوّل متطلبات الأعمال إلى قرارات تنفيذ واضحة، وأنسّق ربط واجهات API، وأختبر سير العمل قبل الإطلاق.')}</p></div>
+        <div><h2>${t('Education', 'التعليم')}</h2><p>${t('Bachelor’s degree in Computer Science.', 'بكالوريوس في علوم الحاسب.')}</p></div>
+        <div><h2>${t('Focus areas', 'مجالات التركيز')}</h2><ul><li>${t('Technical project and product delivery', 'تسليم المشاريع والمنتجات التقنية')}</li><li>${t('Business analysis and API integrations', 'تحليل الأعمال وتكامل واجهات API')}</li><li>${t('Digital transformation and applied AI', 'التحول الرقمي وتطبيقات الذكاء الاصطناعي')}</li></ul></div>
       </section>`,
   },
   '/work': {
-    title: 'Selected work',
-    description: 'Explore WordLoop and Atlas Virtual Company, two digital projects by Nawaf Alshehri.',
-    body: `<section class="wrap inside"><p class="kicker">Portfolio / Digital products</p><h1>Selected work<span class="period">.</span></h1><p class="lede">A vocabulary practice app and a prototype for exploring a virtual workplace.</p></section><section class="wrap work-section" aria-label="Projects">${projectList('h2')}</section>`,
+    title: t('Selected work', 'أعمال مختارة'),
+    description: t('Explore WordLoop and Atlas Virtual Company, two digital projects by Nawaf Alshehri.', 'تعرّف على مشروعَي WordLoop وأطلس من نواف الشهري.'),
+    body: `<section class="wrap inside"><p class="kicker">${t('Portfolio / Digital products', 'الأعمال / منتجات رقمية')}</p><h1>${t('Selected work', 'أعمال مختارة')}<span class="period">.</span></h1><p class="lede">${t('A vocabulary practice app and a prototype for exploring a virtual workplace.', 'تطبيق لممارسة المفردات ونموذج أولي لاستكشاف مكان عمل افتراضي.')}</p></section><section class="wrap work-section" aria-label="${t('Projects', 'المشاريع')}">${projectList('h2')}</section>`,
   },
   '/contact': {
-    title: 'Contact',
-    description: 'Connect with Nawaf Alshehri in Riyadh about technology, product and project delivery.',
-    body: `<section class="wrap inside contact"><p class="kicker">Contact / Riyadh</p><h1>Let’s talk<span class="period">.</span></h1><p class="lede">I’m interested in technical project delivery, product work, and collaborations that bring business and engineering teams together.</p>${primaryLink(profile, 'Find me on GitHub')}</section>`,
+    title: t('Contact', 'التواصل'),
+    description: t('Connect with Nawaf Alshehri in Riyadh about technology, product and project delivery.', 'تواصل مع نواف الشهري في الرياض حول التقنية والمنتجات وتسليم المشاريع.'),
+    body: `<section class="wrap inside contact"><p class="kicker">${t('Contact / Riyadh', 'التواصل / الرياض')}</p><h1>${t('Let’s talk', 'خلّنا نتواصل')}<span class="period">.</span></h1><p class="lede">${t('I’m interested in technical project delivery, product work, and collaborations that bring business and engineering teams together.', 'أهتم بتسليم المشاريع التقنية والعمل على المنتجات والتعاون الذي يجمع فرق الأعمال والهندسة.')}</p>${primaryLink(profile, t('Find me on GitHub', 'حسابي على GitHub'))}</section>`,
   },
 };
 
-for (const p of projects) {
+for (const p of entries) {
   pages['/work/' + p.slug] = {
     title: p.name,
     description: p.summary,
-    body: `<section class="wrap inside"><a class="kicker" href="/work">Selected work</a><h1>${p.name}<span class="period">.</span></h1><p class="lede">${p.summary}</p></section>
+    body: `<section class="wrap inside"><a class="kicker" href="${localized('/work', ar)}">${t('Selected work', 'أعمال مختارة')}</a><h1>${p.name}<span class="period">.</span></h1><p class="lede">${p.summary}</p></section>
       <div class="wrap project-detail"><div class="project-art ${p.slug}" aria-hidden="true">${p.visual}</div></div>
-      <section class="wrap facts" aria-label="Project overview">
-        <div><h2>The problem</h2><p>${p.problem}</p></div>
-        <div><h2>The approach</h2><p>${p.approach}</p></div>
-        <div><h2>Technology</h2><p>${p.technologies}</p>${primaryLink(p.link, 'View source on GitHub')}</div>
+      <section class="wrap facts" aria-label="${t('Project overview', 'نظرة على المشروع')}">
+        <div><h2>${t('The problem', 'المشكلة')}</h2><p>${p.problem}</p></div>
+        <div><h2>${t('The approach', 'النهج')}</h2><p>${p.approach}</p></div>
+        <div><h2>${t('Technology', 'التقنيات')}</h2><p>${p.technologies}</p>${primaryLink(p.link, t('View source on GitHub', 'عرض الشيفرة على GitHub'))}</div>
       </section>`,
   };
 }
 
-export { pages };
+for (const [path, profilePage] of Object.entries(profilePages)) {
+  const title = t(...profilePage.title);
+  const description = t(...profilePage.description);
+  pages[path] = { title, description, body: `
+    <section class="wrap inside"><h1>${title}<span class="period">.</span></h1><p class="lede">${description}</p></section>
+    <section class="wrap facts">${profilePage.items.map(([titleEn, titleAr, detailEn, detailAr]) =>
+      `<div data-reveal><h2>${t(titleEn,titleAr)}</h2><p>${t(detailEn,detailAr)}</p></div>`).join('')}</section>` };
+}
+return pages;
+}
+
+export const pages = {
+  ...makePages(false),
+  ...Object.fromEntries(Object.entries(makePages(true)).map(([path, page]) => [localized(path, true), page])),
+};
+
+export const missingArabic = {
+  title: 'الصفحة غير موجودة',
+  description: 'لم نتمكن من العثور على الصفحة المطلوبة.',
+  body: `<section class="wrap inside contact"><p class="kicker">404</p><h1>الصفحة غير موجودة</h1>${primaryLink('/ar', 'العودة إلى الرئيسية')}</section>`,
+};
 
 export const missing = {
   title: 'Page not found',
@@ -144,40 +172,63 @@ const welcome = `
     <p class="welcome-word" aria-hidden="true" lang="ar" dir="rtl">أهلًا</p>
   </section>`;
 
+function languageLink(path, ar) {
+  return `<a class="language-link" href="${localized(path, !ar)}" hreflang="${ar ? 'en' : 'ar'}"
+    aria-label="${ar ? 'عرض الموقع باللغة الإنجليزية' : 'View site in Arabic'}">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+      <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/>
+      <path d="M3 12h18M5 7.5h14M5 16.5h14"/>
+    </svg><span lang="${ar ? 'en' : 'ar'}">${ar ? 'EN' : 'عربي'}</span></a>`;
+}
+
 export function layout(page, path) {
-  const nav = [['/work','Work'], ['/about','About'], ['/contact','Contact']].map(([href,label]) => {
-    const active = path === href || path.startsWith(href + '/');
-    return `<a href="${href}"${active ? ' aria-current="page"' : ''}>${label}</a>`;
+  const ar = path === '/ar' || path.startsWith('/ar/');
+  const t = (en, arabic) => ar ? arabic : en;
+  const basePath = (ar ? path.slice(3) : path) || '/';
+  const home = basePath === '/';
+  const language = languageLink(pages[path] ? basePath : '/', ar);
+  const nav = sections.map(([href, english, arabic]) => {
+    const active = basePath === href || (href !== '/' && basePath.startsWith(href + '/'));
+    return `<a href="${localized(href, ar)}"${active ? ' aria-current="page"' : ''}>${t(english, arabic)}</a>`;
   }).join('');
   return `<!doctype html>
-<html lang="en">
+<html lang="${t('en','ar')}" dir="${t('ltr','rtl')}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="${page.description}">
-  <meta property="og:title" content="${page.title} | Nawaf Alshehri">
+  <meta property="og:title" content="${page.title} | ${t('Nawaf Alshehri','نواف الشهري')}">
   <meta property="og:description" content="${page.description}">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#ffffff">
-  <title>${page.title} | Nawaf Alshehri</title>
+  <title>${page.title} | ${t('Nawaf Alshehri','نواف الشهري')}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  ${path === '/' ? `<script>${welcomeInit}</script>` : ''}
+  ${home ? `<script>${welcomeInit}</script>` : ''}
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
 </head>
-<body${path === '/' ? ' class="portrait-home"' : ''}>
-  ${path === '/' ? welcome : ''}
+<body${home ? ' class="portrait-home"' : ''}>
+  ${home ? welcome : ''}
   <div class="route-curtain" aria-hidden="true"></div>
-  <a href="#main" class="skip">Skip to content</a>
-  <header class="masthead"><a class="brand" href="/" aria-label="NA. — Nawaf Alshehri home">NA<span>.</span></a>
-    <details class="site-menu">
-      <summary>Menu</summary>
-      <nav aria-label="Main navigation">${nav}</nav>
-    </details>
+  <a href="#main" class="skip">${t('Skip to content','انتقل إلى المحتوى')}</a>
+  <header class="masthead">
+    <a class="brand" href="${localized('/',ar)}" aria-label="${t('NA. — Nawaf Alshehri home','الرئيسية — نواف الشهري')}">NA<span>.</span></a>
+    <div class="masthead-actions">${home ? '' : language}
+      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu" hidden>${t('Menu','القائمة')}</button>
+    </div>
+    <noscript><nav aria-label="${t('Main navigation','التنقل الرئيسي')}">${nav}</nav></noscript>
   </header>
+  <dialog class="site-menu" id="site-menu" aria-labelledby="menu-heading">
+    <div class="menu-panel">
+      <div class="menu-heading"><h2 id="menu-heading">${t('Portfolio','الملف المهني')}</h2>
+        <button class="menu-close" type="button" aria-label="${t('Close menu','إغلاق القائمة')}" autofocus><span aria-hidden="true">×</span></button></div>
+      <nav aria-label="${t('Main navigation','التنقل الرئيسي')}">${nav}</nav>
+      <div class="menu-footer"><p>${t('Riyadh, Saudi Arabia','الرياض، السعودية')}</p>${language}</div>
+    </div>
+  </dialog>
   <main id="main" tabindex="-1">${page.body}</main>
-  <footer class="footer"><div class="footer-cta"><p>Have something in mind?</p><a href="/contact">Let’s talk</a></div><div><p>Nawaf Alshehri · Riyadh</p><a href="${profile}">GitHub</a></div></footer>
+  <footer class="footer"><div class="footer-cta"><p>${t('Have something in mind?','عندك فكرة؟')}</p><a href="${localized('/contact',ar)}">${t('Let’s talk','خلّنا نتواصل')}</a></div><div><p>${t('Nawaf Alshehri · Riyadh','نواف الشهري · الرياض')}</p><a href="${profile}">GitHub</a></div></footer>
 </body>
 </html>`;
 }
