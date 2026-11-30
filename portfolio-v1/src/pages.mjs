@@ -60,9 +60,17 @@ const pages = {
           <img src="/portrait-desktop.webp" alt="Portrait of Nawaf Alshehri in a Saudi shemagh and white thobe" width="1672" height="941" fetchpriority="high">
         </picture>
         <div class="hero-copy">
-          <p class="hero-role">Technology · Product · Delivery</p>
           <h1 id="hero-title">Nawaf <span>Alshehri<span class="period">.</span></span></h1>
-          <div class="hero-bottom"><p>Riyadh, Saudi Arabia</p>${primaryLink('#selected-work', 'Explore my work')}</div>
+        </div>
+        <div class="hero-marquee" aria-hidden="true">
+          <div class="hero-name-track">
+            <span>Nawaf Alshehri <i></i></span><span>Nawaf Alshehri <i></i></span><span>Nawaf Alshehri <i></i></span>
+          </div>
+        </div>
+        <div class="hero-details">
+          <div><p>Technology, Product &amp; Delivery</p><span>Riyadh, Saudi Arabia</span></div>
+          <a class="hero-work-link" href="#selected-work" aria-label="Explore my work"><span aria-hidden="true">↓</span></a>
+          <button class="hero-motion" type="button" aria-label="Pause name animation" hidden><span aria-hidden="true"></span></button>
         </div>
       </section>
       <section class="wrap intro" aria-labelledby="intro-heading" data-reveal>
@@ -162,7 +170,12 @@ export function layout(page, path) {
   ${path === '/' ? welcome : ''}
   <div class="route-curtain" aria-hidden="true"></div>
   <a href="#main" class="skip">Skip to content</a>
-  <header class="masthead"><a class="brand" href="/" aria-label="NA. — Nawaf Alshehri home">NA<span>.</span></a><nav aria-label="Main navigation">${nav}</nav></header>
+  <header class="masthead"><a class="brand" href="/" aria-label="NA. — Nawaf Alshehri home">NA<span>.</span></a>
+    <details class="site-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main navigation">${nav}</nav>
+    </details>
+  </header>
   <main id="main" tabindex="-1">${page.body}</main>
   <footer class="footer"><div class="footer-cta"><p>Have something in mind?</p><a href="/contact">Let’s talk</a></div><div><p>Nawaf Alshehri · Riyadh</p><a href="${profile}">GitHub</a></div></footer>
 </body>

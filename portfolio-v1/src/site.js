@@ -82,3 +82,31 @@ if (welcome && root.hasAttribute('data-welcome')) {
     exitTimer = setTimeout(finish, curtainDuration);
   }, firstFrameDuration + (frames.length - 1) * nextFrameDuration + finalFrameDuration));
 }
+
+
+const menu = document.querySelector('.site-menu');
+document.addEventListener('click', event => {
+  if (menu.open && !menu.contains(event.target)) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !menu.open) return;
+  menu.open = false;
+  menu.querySelector('summary').focus();
+});
+window.addEventListener('pagehide', () => { menu.open = false; });
+
+const hero = document.querySelector('.hero');
+if (hero) {
+  const motion = hero.querySelector('.hero-motion');
+  const canMoveName = matchMedia('(prefers-reduced-motion: no-preference)');
+  const syncMotion = () => {
+    hero.classList.toggle('motion-ready', canMoveName.matches);
+    motion.hidden = !canMoveName.matches;
+  };
+  motion.addEventListener('click', () => {
+    const paused = hero.classList.toggle('motion-paused');
+    motion.setAttribute('aria-label', paused ? 'Play name animation' : 'Pause name animation');
+  });
+  canMoveName.addEventListener('change', syncMotion);
+  syncMotion();
+}
