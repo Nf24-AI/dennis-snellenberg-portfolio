@@ -18,8 +18,8 @@ npx --yes wrangler@4.169.1 dev
 
 ## Design system
 
-- Use paper, ink and dark green for surfaces and text, with lime for action emphasis. Tokens are in `src/site.css`.
-- Use system sans type, a fluid gutter and font scale, and a single-column grid below 640px.
+- Use paper, charcoal, and sand for the main surfaces, text, and action emphasis. Tokens are in `src/site.css`.
+- Use system sans type, a fluid gutter and font scale, and a single-column grid at 730px and below.
 - Share navigation, footer, action styles and the project-list template. The selected navigation item uses `aria-current`.
 - Keep native links and keyboard navigation available without JavaScript. Pointer movement only applies to fine mouse pointers and respects reduced motion. Browser-supported page transitions are progressive enhancement.
 - Staging advertises `noindex, nofollow` by HTTP header and HTML metadata. The staging URL is accessible to anyone with the link.
@@ -31,3 +31,7 @@ Staging uses the `personal-portfolio-staging` Worker. The GitHub workflow target
 To restore a prior staging deployment, select the previously verified Worker version in **Deployments**, roll back to it, and rerun the URL smoke checks. If it is the first deployment and no prior version exists, disable the staging Worker URL while diagnosing. Cloudflare's [rollback documentation](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) covers both the dashboard and CLI.
 
 A future production release requires approved copy and contact links, its own Worker configuration, a domain decision, and release approval. Configure its canonical URLs and sitemap when the production host is known, then switch the indexing directives for that environment.
+
+## Riyadh hero image
+
+The photo is by Kolaiel, taken at the KAFD metro station in Riyadh. The project serves an optimized WebP derived from the [Wikimedia Commons original](https://commons.wikimedia.org/wiki/File:KAFD_1.jpg), which is available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Project screen illustrations are original visual summaries.
