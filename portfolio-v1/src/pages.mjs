@@ -28,13 +28,13 @@ function projectList(heading = 'h3') {
   return '<div class="projects">' + projects.map(p => `
     <article class="project"><a href="/work/${p.slug}" class="project-link">
       <div class="project-art ${p.slug}" aria-hidden="true">${p.visual}</div>
-      <div class="project-caption"><div><${heading}>${p.name}</${heading}><p>${p.category}</p></div><span aria-hidden="true">↗</span></div>
+      <div class="project-caption"><div><${heading}>${p.name}</${heading}><p>${p.category}</p></div></div>
       <p class="project-description">${p.summary}</p>
     </a></article>`).join('') + '</div>';
 }
 
 function primaryLink(path, label) {
-  return `<a class="action" href="${path}">${label}<span aria-hidden="true">↗</span></a>`;
+  return `<a class="action" href="${path}">${label}</a>`;
 }
 
 const pages = {
@@ -44,7 +44,7 @@ const pages = {
     body: `
       <section class="hero">
         <div class="hero-top"><p>Technology / Product / Delivery</p><p>Riyadh, Saudi Arabia</p></div>
-        <h1>Nawaf<span>Alshehri<span class="period">.</span></span></h1>
+        <h1>Nawaf <span>Alshehri<span class="period">.</span></span></h1>
         <div class="hero-bottom"><p>I turn business needs into digital products people can use.</p>${primaryLink('/work', 'Explore my work')}</div>
       </section>
       <section class="wrap work-section" aria-labelledby="selected"><div class="section-head"><h2 id="selected">Selected work</h2><a href="/work">View projects</a></div>${projectList()}</section>
@@ -77,7 +77,7 @@ for (const p of projects) {
   pages['/work/' + p.slug] = {
     title: p.name,
     description: p.summary,
-    body: `<section class="wrap inside"><a class="kicker" href="/work">← Selected work</a><h1>${p.name}<span class="period">.</span></h1><p class="lede">${p.summary}</p></section>
+    body: `<section class="wrap inside"><a class="kicker" href="/work">Selected work</a><h1>${p.name}<span class="period">.</span></h1><p class="lede">${p.summary}</p></section>
       <div class="wrap project-detail"><div class="project-art ${p.slug}" aria-hidden="true">${p.visual}</div></div>
       <section class="wrap facts" aria-label="Project overview">
         <div><h2>The problem</h2><p>${p.problem}</p></div>
@@ -118,9 +118,9 @@ export function layout(page, path) {
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
-  <header class="masthead"><a class="brand" href="/" aria-label="Nawaf Alshehri home">NA<span>.</span></a><nav aria-label="Main navigation">${nav}</nav></header>
+  <header class="masthead"><a class="brand" href="/" aria-label="NA. — Nawaf Alshehri home">NA<span>.</span></a><nav aria-label="Main navigation">${nav}</nav></header>
   <main id="main" tabindex="-1">${page.body}</main>
-  <footer class="footer"><div><p>Based in Riyadh, Saudi Arabia</p><a href="/contact">Get in touch <span aria-hidden="true">↗</span></a></div><div><p>Nawaf Alshehri</p><a href="${profile}">GitHub</a></div></footer>
+  <footer class="footer"><div><p>Based in Riyadh, Saudi Arabia</p><a href="/contact">Get in touch </a></div><div><p>Nawaf Alshehri</p><a href="${profile}">GitHub</a></div></footer>
 </body>
 </html>`;
 }
