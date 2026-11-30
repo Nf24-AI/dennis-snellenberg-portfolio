@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { layout, missing, pages, welcomeInit } from './src/pages.mjs';
+import { layout, missing, missingArabic, pages, welcomeInit } from './src/pages.mjs';
 
 const file = pathname => new URL(pathname, import.meta.url);
 const text = pathname => readFile(file(pathname), 'utf8');
@@ -16,7 +16,7 @@ records['/robots.txt'] = ['text/plain; charset=utf-8', 'User-agent: *\nDisallow:
 
 const runtime = await text('src/worker.mjs');
 const scriptHash = createHash('sha256').update(welcomeInit).digest('base64');
-const worker = `const welcomeScriptHash = ${JSON.stringify(scriptHash)};\nconst responses = ${JSON.stringify(records)};\nconst notFound = ${JSON.stringify([html, layout(missing, '')])};\n${runtime}`;
+const worker = `const welcomeScriptHash = ${JSON.stringify(scriptHash)};\nconst responses = ${JSON.stringify(records)};\nconst arabicNotFound = ${JSON.stringify([html, layout(missingArabic, '/ar/404')])};\nconst notFound = ${JSON.stringify([html, layout(missing, '/404')])};\n${runtime}`;
 await mkdir(file('dist/'), { recursive: true });
 await writeFile(file('dist/worker.mjs'), worker);
 console.log(`Built ${Object.keys(pages).length} pages and ${Object.keys(records).length - Object.keys(pages).length} assets.`);
