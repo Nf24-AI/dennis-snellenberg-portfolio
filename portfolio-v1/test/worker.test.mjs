@@ -19,7 +19,7 @@ for (const [path, expected] of [
     assert.match(document, new RegExp(expected));
     assert.match(document, /<title>.+<\/title>/);
     assert.match(document, /name="description"/);
-    assert.equal(document.match(/<h1>/g)?.length, 1);
+    assert.equal(document.match(/<h1(?:\s[^>]*)?>/g)?.length, 1);
     assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
     assert.match(response.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/);
     assert.equal(fetch(path, 'HEAD').body, null);
@@ -28,7 +28,7 @@ for (const [path, expected] of [
 
 test('assets have suitable content types and can be fetched', () => {
   for (const [path, type] of [
-    ['/site.css', 'text/css'], ['/site.js', 'text/javascript'], ['/favicon.svg', 'image/svg+xml'], ['/robots.txt', 'text/plain'],
+    ['/site.css', 'text/css'], ['/site.js', 'text/javascript'], ['/favicon.svg', 'image/svg+xml'], ['/riyadh.webp', 'image/webp'], ['/robots.txt', 'text/plain'],
   ]) {
     const response = fetch(path);
     assert.equal(response.status, 200);
@@ -47,4 +47,11 @@ test('only navigation methods are accepted, with trailing slash support', () => 
   const response = fetch('/', 'POST');
   assert.equal(response.status, 405);
   assert.equal(response.headers.get('Allow'), 'GET, HEAD');
+});
+
+test('Riyadh hero photo is served as WebP bytes', async () => {
+  const response = fetch('/riyadh.webp');
+  const bytes = Buffer.from(await response.arrayBuffer());
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
 });

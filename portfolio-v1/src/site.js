@@ -13,3 +13,15 @@ for (const link of document.querySelectorAll('.action')) {
   }
   canAnimatePointer.addEventListener('change', () => { link.style.transform = ''; });
 }
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('scroll-ready');
+  const reveal = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('is-visible');
+      reveal.unobserve(target);
+    }
+  }, { threshold: 0.15 });
+  for (const section of document.querySelectorAll('[data-reveal]')) reveal.observe(section);
+}

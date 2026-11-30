@@ -7,6 +7,7 @@ const html = 'text/html; charset=utf-8';
 const records = Object.fromEntries(Object.entries(pages).map(([path, page]) => [path, [html, layout(page, path)]]));
 records['/site.css'] = ['text/css; charset=utf-8', await text('src/site.css')];
 records['/site.js'] = ['text/javascript; charset=utf-8', await text('src/site.js')];
+records['/riyadh.webp'] = ['image/webp', (await readFile(file('src/riyadh.webp'))).toString('base64')];
 records['/favicon.svg'] = ['image/svg+xml', await text('src/favicon.svg')];
 records['/robots.txt'] = ['text/plain; charset=utf-8', 'User-agent: *\nDisallow:\n'];
 

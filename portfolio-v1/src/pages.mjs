@@ -9,7 +9,14 @@ const projects = [
     approach: 'WordLoop organizes vocabulary into decks and uses spaced repetition to schedule reviews. Reading and listening practice give learners another way to meet the words they study.',
     technologies: 'Next.js, Supabase, FSRS',
     link: 'https://github.com/Nf24-AI/wordloop',
-    visual: '<span class="tile-mark tile-word">Aa<span>↻</span></span>',
+    visual: `<div class="tile-mark wordloop-preview">
+      <div class="wordloop-screen">
+        <div class="screen-top"><strong>WordLoop</strong><span>English</span></div>
+        <div class="wordloop-progress"><span></span></div>
+        <div class="vocab-card"><small>Vocabulary review</small><strong>oversee</strong><span>Show meaning</span></div>
+        <div class="study-controls"><span>Again</span><span>Hard</span><span>Good</span><span>Easy</span></div>
+      </div>
+    </div>`,
   },
   {
     slug: 'atlas',
@@ -20,13 +27,18 @@ const projects = [
     approach: 'Atlas explores an office map with rooms, movement, and a sense of place. The prototype uses collision boundaries and touch zoom to make the space navigable.',
     technologies: 'Browser-based 2D interface',
     link: 'https://github.com/Nf24-AI/Atlas-company-',
-    visual: '<span class="tile-mark tile-map"><i></i><i></i><i></i><i></i></span>',
+    visual: `<div class="tile-mark atlas-preview">
+      <div class="atlas-screen">
+        <div class="screen-top"><strong>Atlas</strong><span>Virtual office</span></div>
+        <div class="office-plan"><span>Meeting room</span><span>Project room</span><span>Lounge</span><span>Workstations</span><b></b></div>
+      </div>
+    </div>`,
   },
 ];
 
 function projectList(heading = 'h3') {
   return '<div class="projects">' + projects.map(p => `
-    <article class="project"><a href="/work/${p.slug}" class="project-link">
+    <article class="project" data-reveal><a href="/work/${p.slug}" class="project-link">
       <div class="project-art ${p.slug}" aria-hidden="true">${p.visual}</div>
       <div class="project-caption"><div><${heading}>${p.name}</${heading}><p>${p.category}</p></div></div>
       <p class="project-description">${p.summary}</p>
@@ -42,13 +54,21 @@ const pages = {
     title: 'Technology, product & delivery',
     description: 'Nawaf Alshehri’s portfolio of technology, digital products and project delivery.',
     body: `
-      <section class="hero">
-        <div class="hero-top"><p>Technology / Product / Delivery</p><p>Riyadh, Saudi Arabia</p></div>
-        <h1>Nawaf <span>Alshehri<span class="period">.</span></span></h1>
-        <div class="hero-bottom"><p>I turn business needs into digital products people can use.</p>${primaryLink('/work', 'Explore my work')}</div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-role">Technology · Product · Delivery</p>
+          <h1 id="hero-title">Nawaf <span>Alshehri<span class="period">.</span></span></h1>
+          <div class="hero-bottom"><p>I turn business needs into digital products people can use.</p>${primaryLink('#selected-work', 'Explore my work')}</div>
+        </div>
+        <figure class="hero-media">
+          <img src="/riyadh.webp" alt="Curving exterior of the King Abdullah Financial District metro station in Riyadh at night" width="1200" height="1600" fetchpriority="high">
+          <figcaption>Riyadh, Saudi Arabia</figcaption>
+        </figure>
       </section>
-      <section class="wrap work-section" aria-labelledby="selected"><div class="section-head"><h2 id="selected">Selected work</h2><a href="/work">View projects</a></div>${projectList()}</section>
-      <section class="wrap intro"><h2>About me</h2><div><p>My background is in computer science. My work spans product delivery, business analysis, and API integrations.</p>${primaryLink('/about', 'More about me')}</div></section>`,
+      <section class="wrap intro" aria-labelledby="intro-heading" data-reveal>
+        <h2 id="intro-heading">About me</h2><div><p>I work where business requirements, engineering decisions, and customer needs meet.</p>${primaryLink('/about', 'More about me')}</div>
+      </section>
+      <section class="wrap work-section" id="selected-work" aria-labelledby="selected"><div class="section-head" data-reveal><h2 id="selected">Selected work</h2><a href="/work">View all projects</a></div>${projectList()}</section>`,
   },
   '/about': {
     title: 'About',
@@ -110,7 +130,7 @@ export function layout(page, path) {
   <meta property="og:title" content="${page.title} | Nawaf Alshehri">
   <meta property="og:description" content="${page.description}">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#ece9e1">
+  <meta name="theme-color" content="#eeebe3">
   <title>${page.title} | Nawaf Alshehri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
@@ -120,7 +140,7 @@ export function layout(page, path) {
   <a href="#main" class="skip">Skip to content</a>
   <header class="masthead"><a class="brand" href="/" aria-label="NA. — Nawaf Alshehri home">NA<span>.</span></a><nav aria-label="Main navigation">${nav}</nav></header>
   <main id="main" tabindex="-1">${page.body}</main>
-  <footer class="footer"><div><p>Based in Riyadh, Saudi Arabia</p><a href="/contact">Get in touch </a></div><div><p>Nawaf Alshehri</p><a href="${profile}">GitHub</a></div></footer>
+  <footer class="footer"><div class="footer-cta"><p>Have something in mind?</p><a href="/contact">Let’s talk</a></div><div><p>Nawaf Alshehri · Riyadh</p><a href="${profile}">GitHub</a></div></footer>
 </body>
 </html>`;
 }
