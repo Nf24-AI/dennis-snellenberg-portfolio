@@ -55,15 +55,15 @@ const pages = {
     description: 'Nawaf Alshehri’s portfolio of technology, digital products and project delivery.',
     body: `
       <section class="hero" aria-labelledby="hero-title">
+        <picture class="hero-media">
+          <source media="(max-width: 730px), (max-aspect-ratio: 1/1)" srcset="/portrait-mobile.webp" width="941" height="1672">
+          <img src="/portrait-desktop.webp" alt="Portrait of Nawaf Alshehri in a Saudi shemagh and white thobe" width="1672" height="941" fetchpriority="high">
+        </picture>
         <div class="hero-copy">
           <p class="hero-role">Technology · Product · Delivery</p>
           <h1 id="hero-title">Nawaf <span>Alshehri<span class="period">.</span></span></h1>
-          <div class="hero-bottom"><p>I turn business needs into digital products people can use.</p>${primaryLink('#selected-work', 'Explore my work')}</div>
+          <div class="hero-bottom"><p>Riyadh, Saudi Arabia</p>${primaryLink('#selected-work', 'Explore my work')}</div>
         </div>
-        <figure class="hero-media">
-          <img src="/riyadh.webp" alt="Curving exterior of the King Abdullah Financial District metro station in Riyadh at night" width="1200" height="1600" fetchpriority="high">
-          <figcaption>Riyadh, Saudi Arabia</figcaption>
-        </figure>
       </section>
       <section class="wrap intro" aria-labelledby="intro-heading" data-reveal>
         <h2 id="intro-heading">About me</h2><div><p>I work where business requirements, engineering decisions, and customer needs meet.</p>${primaryLink('/about', 'More about me')}</div>
@@ -158,7 +158,7 @@ export function layout(page, path) {
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
 </head>
-<body>
+<body${path === '/' ? ' class="portrait-home"' : ''}>
   ${path === '/' ? welcome : ''}
   <div class="route-curtain" aria-hidden="true"></div>
   <a href="#main" class="skip">Skip to content</a>
