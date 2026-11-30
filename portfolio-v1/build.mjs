@@ -11,6 +11,11 @@ records['/site.js'] = ['text/javascript; charset=utf-8', await text('src/site.js
 for (const image of ['riyadh.webp', 'portrait-desktop.webp', 'portrait-mobile.webp']) {
   records['/' + image] = ['image/webp', (await readFile(file('src/' + image))).toString('base64')];
 }
+for (const weight of [400, 500]) {
+  const fontPath = 'fonts/plex-arabic-' + weight + '.woff2';
+  records['/' + fontPath] = ['font/woff2', (await readFile(file('src/' + fontPath))).toString('base64')];
+}
+records['/fonts/OFL.txt'] = ['text/plain; charset=utf-8', await text('src/fonts/OFL.txt')];
 records['/favicon.svg'] = ['image/svg+xml', await text('src/favicon.svg')];
 records['/robots.txt'] = ['text/plain; charset=utf-8', 'User-agent: *\nDisallow:\n'];
 

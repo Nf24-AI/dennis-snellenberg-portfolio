@@ -1,11 +1,11 @@
 for (const asset of Object.values(responses)) {
-  if (asset[0] === 'image/webp') {
+  if (asset[0] === 'image/webp' || asset[0] === 'font/woff2') {
     asset[1] = Uint8Array.from(atob(asset[1]), character => character.charCodeAt(0));
   }
 }
 
 const securityHeaders = {
-  'Content-Security-Policy': `default-src 'none'; script-src 'self' 'sha256-${welcomeScriptHash}'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
+  'Content-Security-Policy': `default-src 'none'; script-src 'self' 'sha256-${welcomeScriptHash}'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
