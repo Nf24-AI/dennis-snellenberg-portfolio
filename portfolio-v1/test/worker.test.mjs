@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../dist/worker.mjs';
+
+const fetch = (path, method = 'GET') => worker.fetch(new Request('https://example.test' + path, { method }));
+
+for (const [path, expected] of [
+  ['/', 'Nawaf'],
+  ['/about', 'From requirements to delivery'],
+  ['/work', 'Selected work'],
+  ['/work/wordloop', 'WordLoop'],
+  ['/work/atlas', 'Atlas Virtual Company'],
+  ['/contact', 'Let’s talk'],
+]) {
+  test(path + ' serves an accessible staging document', async () => {
+    const response = fetch(path);
+    const document = await response.text();
+    assert.equal(response.status, 200);
+    assert.match(document, new RegExp(expected));
+    assert.match(document, /<title>.+<\/title>/);
+    assert.match(document, /name="description"/);
+    assert.equal(document.match(/<h1>/g)?.length, 1);
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    assert.match(response.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/);
+    assert.equal(fetch(path, 'HEAD').body, null);
+  });
+}
+
+test('assets have suitable content types and can be fetched', () => {
+  for (const [path, type] of [
+    ['/site.css', 'text/css'], ['/site.js', 'text/javascript'], ['/favicon.svg', 'image/svg+xml'], ['/robots.txt', 'text/plain'],
+  ]) {
+    const response = fetch(path);
+    assert.equal(response.status, 200);
+    assert.ok(response.headers.get('Content-Type').startsWith(type));
+  }
+});
+
+test('missing paths return a real 404 and home link', async () => {
+  const response = fetch('/missing');
+  assert.equal(response.status, 404);
+  assert.match(await response.text(), /Back to home/);
+});
+
+test('only navigation methods are accepted, with trailing slash support', () => {
+  assert.equal(fetch('/work/').status, 200);
+  const response = fetch('/', 'POST');
+  assert.equal(response.status, 405);
+  assert.equal(response.headers.get('Allow'), 'GET, HEAD');
+});
