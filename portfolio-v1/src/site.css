@@ -195,6 +195,9 @@ nav a:is(:hover,[aria-current]) { text-decoration: underline; text-underline-off
 }
 
 .welcome-screen[hidden] { display: none; }
+html[data-welcome] .welcome-screen[hidden] { display: grid; }
+html[data-welcome] body > :is(.skip, header, main, footer) { visibility: hidden; }
+.welcome-screen[hidden] .welcome-bottom { visibility: hidden; }
 body:has(.welcome-screen:not([hidden])) { overflow: hidden; }
 .welcome-screen {
   position: fixed;
@@ -237,7 +240,7 @@ body:has(.welcome-screen:not([hidden])) { overflow: hidden; }
   height: 100%;
   background: var(--gold);
   transform-origin: left;
-  animation: welcome-progress 1.8s linear both;
+  animation: welcome-progress 2.38s linear both;
 }
 .welcome-skip {
   min-height: 44px;
@@ -253,8 +256,9 @@ body:has(.welcome-screen:not([hidden])) { overflow: hidden; }
 @keyframes welcome-word-in { from { opacity: 0; transform: translateY(.24em); } }
 @keyframes welcome-progress { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .welcome-screen { display: none; }
+  html[data-welcome] .welcome-screen[hidden], .welcome-screen { display: none; }
+  html[data-welcome] body > :is(.skip, header, main, footer) { visibility: visible; }
 }
-.welcome-screen:not([hidden], .is-leaving) ~ main :is(.hero h1, .hero-media img) {
+html[data-welcome] main :is(.hero h1, .hero-media img) {
   animation-play-state: paused;
 }

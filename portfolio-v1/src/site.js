@@ -28,15 +28,20 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 
 const welcome = document.querySelector('.welcome-screen');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
-const fromThisSite = document.referrer.startsWith(location.origin + '/');
+const root = document.documentElement;
 
-if (welcome && !location.hash && !reduceMotion.matches && (isReload || !fromThisSite)) {
+if (reduceMotion.matches) root.removeAttribute('data-welcome');
+
+if (welcome && root.hasAttribute('data-welcome')) {
   const frames = [
-    { text: 'أهلًا', lang: 'ar', dir: 'rtl' },
     { text: 'Hello', lang: 'en', dir: 'ltr' },
+    { text: 'Bonjour', lang: 'fr', dir: 'ltr' },
+    { text: 'Hola', lang: 'es', dir: 'ltr' },
+    { text: 'Ciao', lang: 'it', dir: 'ltr' },
+    { text: 'مرحبًا', lang: 'ar', dir: 'rtl' },
     { text: 'حيّاك', lang: 'ar', dir: 'rtl' },
   ];
+  const frameDuration = 340;
   const content = [...document.querySelectorAll('body > :is(.skip, header, main, footer)')];
   const skip = welcome.querySelector('.welcome-skip');
   const timers = [];
@@ -47,6 +52,7 @@ if (welcome && !location.hash && !reduceMotion.matches && (isReload || !fromThis
     timers.forEach(clearTimeout);
     clearTimeout(exitTimer);
     const restoreFocus = welcome.contains(document.activeElement);
+    root.removeAttribute('data-welcome');
     welcome.hidden = true;
     for (const element of content) element.inert = false;
     document.removeEventListener('keydown', escapeIntro);
@@ -67,7 +73,6 @@ if (welcome && !location.hash && !reduceMotion.matches && (isReload || !fromThis
   reduceMotion.addEventListener('change', finish, { once: true });
 
   for (const [index, frame] of frames.entries()) {
-    if (index === 0) continue;
     timers.push(setTimeout(() => {
       const word = welcome.querySelector('.welcome-word');
       const next = word.cloneNode();
@@ -75,11 +80,12 @@ if (welcome && !location.hash && !reduceMotion.matches && (isReload || !fromThis
       next.lang = frame.lang;
       next.dir = frame.dir;
       word.replaceWith(next);
-    }, index * 600));
+    }, (index + 1) * frameDuration));
   }
 
   timers.push(setTimeout(() => {
+    root.removeAttribute('data-welcome');
     welcome.classList.add('is-leaving');
     exitTimer = setTimeout(finish, 400);
-  }, 1800));
+  }, (frames.length + 1) * frameDuration));
 }

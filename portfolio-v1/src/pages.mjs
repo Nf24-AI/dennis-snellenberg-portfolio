@@ -115,6 +115,21 @@ export const missing = {
   body: `<section class="wrap inside contact"><p class="kicker">404 / Page not found</p><h1>Page not found<span class="period">.</span></h1>${primaryLink('/', 'Back to home')}</section>`,
 };
 
+export const welcomeInit = `(() => {
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const fromThisSite = document.referrer.startsWith(location.origin + '/');
+  if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      (fromThisSite && navigation?.type !== 'reload')) return;
+
+  const root = document.documentElement;
+  root.setAttribute('data-welcome', '');
+  setTimeout(() => {
+    if (!document.querySelector('.welcome-screen:not([hidden])')) {
+      root.removeAttribute('data-welcome');
+    }
+  }, 1400);
+})();`;
+
 const welcome = `
   <section class="welcome-screen" aria-label="Welcome" hidden>
     <p class="welcome-signature" aria-hidden="true">Nawaf Alshehri</p>
@@ -143,6 +158,7 @@ export function layout(page, path) {
   <meta name="theme-color" content="#eeebe3">
   <title>${page.title} | Nawaf Alshehri</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  ${path === '/' ? `<script>${welcomeInit}</script>` : ''}
   <link rel="stylesheet" href="/site.css">
   <script src="/site.js" defer></script>
 </head>

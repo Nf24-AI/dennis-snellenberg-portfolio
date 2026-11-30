@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../dist/worker.mjs';
@@ -57,7 +58,13 @@ test('Riyadh hero photo is served as WebP bytes', async () => {
 });
 
 test('welcome intro is home-only and hidden until progressively enabled', async () => {
-  const home = await fetch('/').text();
+  const response = fetch('/');
+  const home = await response.text();
+  const script = home.match(/<script>([\s\S]+?)<\/script>/)?.[1];
+  assert.ok(script);
+  assert.ok(home.indexOf(script) < home.indexOf('rel="stylesheet"'));
+  const hash = createHash('sha256').update(script).digest('base64');
+  assert.ok(response.headers.get('Content-Security-Policy').includes(`'sha256-${hash}'`));
   assert.match(home, /class="welcome-screen" aria-label="Welcome" hidden/);
   assert.match(home, /lang="ar" dir="rtl">أهلًا/);
   assert.match(home, /button[^>]*>Skip intro<\/button>/);
