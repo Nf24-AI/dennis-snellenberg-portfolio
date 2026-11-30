@@ -2,7 +2,7 @@ const photo = Uint8Array.from(atob(responses['/riyadh.webp'][1]), character => c
 responses['/riyadh.webp'][1] = photo;
 
 const securityHeaders = {
-  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  'Content-Security-Policy': `default-src 'none'; script-src 'self' 'sha256-${welcomeScriptHash}'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
