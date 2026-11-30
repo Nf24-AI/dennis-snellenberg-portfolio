@@ -84,7 +84,7 @@ if (welcome && root.hasAttribute('data-welcome')) {
 }
 
 
-const menu = document.querySelector('.mobile-menu');
+const menu = document.querySelector('.site-menu');
 document.addEventListener('click', event => {
   if (menu.open && !menu.contains(event.target)) menu.open = false;
 });
@@ -98,7 +98,7 @@ window.addEventListener('pagehide', () => { menu.open = false; });
 const hero = document.querySelector('.hero');
 if (hero) {
   const motion = hero.querySelector('.hero-motion');
-  const canMoveName = matchMedia('(prefers-reduced-motion: no-preference) and ((max-width: 730px) or (max-aspect-ratio: 1/1))');
+  const canMoveName = matchMedia('(prefers-reduced-motion: no-preference)');
   const syncMotion = () => {
     hero.classList.toggle('motion-ready', canMoveName.matches);
     motion.hidden = !canMoveName.matches;
