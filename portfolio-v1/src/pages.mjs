@@ -115,6 +115,16 @@ export const missing = {
   body: `<section class="wrap inside contact"><p class="kicker">404 / Page not found</p><h1>Page not found<span class="period">.</span></h1>${primaryLink('/', 'Back to home')}</section>`,
 };
 
+const welcome = `
+  <section class="welcome-screen" aria-label="Welcome" hidden>
+    <p class="welcome-signature" aria-hidden="true">Nawaf Alshehri</p>
+    <p class="welcome-word" aria-hidden="true" lang="ar" dir="rtl">أهلًا</p>
+    <div class="welcome-bottom">
+      <div class="welcome-progress" aria-hidden="true"></div>
+      <button class="welcome-skip" type="button">Skip intro</button>
+    </div>
+  </section>`;
+
 export function layout(page, path) {
   const nav = [['/work','Work'], ['/about','About'], ['/contact','Contact']].map(([href,label]) => {
     const active = path === href || path.startsWith(href + '/');
@@ -137,6 +147,7 @@ export function layout(page, path) {
   <script src="/site.js" defer></script>
 </head>
 <body>
+  ${path === '/' ? welcome : ''}
   <a href="#main" class="skip">Skip to content</a>
   <header class="masthead"><a class="brand" href="/" aria-label="NA. — Nawaf Alshehri home">NA<span>.</span></a><nav aria-label="Main navigation">${nav}</nav></header>
   <main id="main" tabindex="-1">${page.body}</main>

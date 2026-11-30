@@ -55,3 +55,11 @@ test('Riyadh hero photo is served as WebP bytes', async () => {
   assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
   assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
 });
+
+test('welcome intro is home-only and hidden until progressively enabled', async () => {
+  const home = await fetch('/').text();
+  assert.match(home, /class="welcome-screen" aria-label="Welcome" hidden/);
+  assert.match(home, /lang="ar" dir="rtl">أهلًا/);
+  assert.match(home, /button[^>]*>Skip intro<\/button>/);
+  assert.doesNotMatch(await fetch('/about').text(), /class="welcome-screen"/);
+});
