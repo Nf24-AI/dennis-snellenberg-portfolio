@@ -25,3 +25,61 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, { threshold: 0.15 });
   for (const section of document.querySelectorAll('[data-reveal]')) reveal.observe(section);
 }
+
+const welcome = document.querySelector('.welcome-screen');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+const fromThisSite = document.referrer.startsWith(location.origin + '/');
+
+if (welcome && !location.hash && !reduceMotion.matches && (isReload || !fromThisSite)) {
+  const frames = [
+    { text: 'أهلًا', lang: 'ar', dir: 'rtl' },
+    { text: 'Hello', lang: 'en', dir: 'ltr' },
+    { text: 'حيّاك', lang: 'ar', dir: 'rtl' },
+  ];
+  const content = [...document.querySelectorAll('body > :is(.skip, header, main, footer)')];
+  const skip = welcome.querySelector('.welcome-skip');
+  const timers = [];
+  let exitTimer;
+
+  function finish() {
+    if (welcome.hidden) return;
+    timers.forEach(clearTimeout);
+    clearTimeout(exitTimer);
+    const restoreFocus = welcome.contains(document.activeElement);
+    welcome.hidden = true;
+    for (const element of content) element.inert = false;
+    document.removeEventListener('keydown', escapeIntro);
+    window.removeEventListener('pagehide', finish);
+    reduceMotion.removeEventListener('change', finish);
+    if (restoreFocus) document.querySelector('main').focus({ preventScroll: true });
+  }
+
+  function escapeIntro(event) {
+    if (event.key === 'Escape') finish();
+  }
+
+  welcome.hidden = false;
+  for (const element of content) element.inert = true;
+  skip.addEventListener('click', finish, { once: true });
+  document.addEventListener('keydown', escapeIntro);
+  window.addEventListener('pagehide', finish, { once: true });
+  reduceMotion.addEventListener('change', finish, { once: true });
+
+  for (const [index, frame] of frames.entries()) {
+    if (index === 0) continue;
+    timers.push(setTimeout(() => {
+      const word = welcome.querySelector('.welcome-word');
+      const next = word.cloneNode();
+      next.textContent = frame.text;
+      next.lang = frame.lang;
+      next.dir = frame.dir;
+      word.replaceWith(next);
+    }, index * 600));
+  }
+
+  timers.push(setTimeout(() => {
+    welcome.classList.add('is-leaving');
+    exitTimer = setTimeout(finish, 400);
+  }, 1800));
+}

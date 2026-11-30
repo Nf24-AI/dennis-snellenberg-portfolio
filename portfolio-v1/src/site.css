@@ -193,3 +193,68 @@ nav a:is(:hover,[aria-current]) { text-decoration: underline; text-underline-off
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.welcome-screen[hidden] { display: none; }
+body:has(.welcome-screen:not([hidden])) { overflow: hidden; }
+.welcome-screen {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: .8rem;
+  padding: clamp(1rem, 4vw, 4rem) var(--gutter);
+  background: var(--dark);
+  color: var(--paper);
+  transition: clip-path .4s var(--ease);
+  clip-path: inset(0);
+}
+.welcome-screen.is-leaving { clip-path: inset(0 0 100% 0); }
+.welcome-signature { color: var(--gold); font-size: .875rem; }
+.welcome-word {
+  place-self: center;
+  font-size: clamp(3.5rem, 13vw, 12rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  font-weight: 700;
+  animation: welcome-word-in .27s var(--ease) both;
+}
+.welcome-word[lang="ar"] { letter-spacing: 0; }
+.welcome-bottom {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.welcome-progress {
+  width: min(10rem, 32vw);
+  height: 2px;
+  background: #a39a8b;
+}
+.welcome-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+  animation: welcome-progress 1.8s linear both;
+}
+.welcome-skip {
+  min-height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: .55rem .95rem;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.welcome-skip:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@keyframes welcome-word-in { from { opacity: 0; transform: translateY(.24em); } }
+@keyframes welcome-progress { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-screen { display: none; }
+}
+.welcome-screen:not([hidden], .is-leaving) ~ main :is(.hero h1, .hero-media img) {
+  animation-play-state: paused;
+}
