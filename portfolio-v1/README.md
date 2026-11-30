@@ -18,7 +18,7 @@ npx --yes wrangler@4.169.1 dev
 
 ## Design system
 
-- Use paper, charcoal, and sand for the main surfaces, text, and action emphasis. Tokens are in `src/site.css`.
+- Use white, charcoal, gray, and blue for the main surfaces, text, and action emphasis. Tokens are in `src/site.css`.
 - Use system sans type, a fluid gutter and font scale, and a single-column grid at 730px and below.
 - Share navigation, footer, action styles and the project-list template. The selected navigation item uses `aria-current`.
 - Keep native links and keyboard navigation available without JavaScript. Pointer movement only applies to fine mouse pointers and respects reduced motion. Browser-supported page transitions are progressive enhancement.
