@@ -1,5 +1,8 @@
-const photo = Uint8Array.from(atob(responses['/riyadh.webp'][1]), character => character.charCodeAt(0));
-responses['/riyadh.webp'][1] = photo;
+for (const asset of Object.values(responses)) {
+  if (asset[0] === 'image/webp') {
+    asset[1] = Uint8Array.from(atob(asset[1]), character => character.charCodeAt(0));
+  }
+}
 
 const securityHeaders = {
   'Content-Security-Policy': `default-src 'none'; script-src 'self' 'sha256-${welcomeScriptHash}'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
