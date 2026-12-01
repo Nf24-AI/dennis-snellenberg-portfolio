@@ -80,9 +80,21 @@ const pages = {
         </div>
       </section>
       <section class="wrap intro" aria-labelledby="intro-heading" data-reveal>
-        <h2 id="intro-heading">${t('About me', 'نبذة عني')}</h2><div><p>${t('I work where business requirements, engineering decisions, and customer needs meet.', 'أعمل عند نقطة التقاء متطلبات الأعمال والقرارات التقنية واحتياجات العملاء.')}</p>${primaryLink(localized('/about', ar), t('More about me', 'المزيد عني'))}</div>
+        <h2 id="intro-heading">${t('About me', 'نبذة عني')}</h2><div>
+          <h3>${t('Technical project management and digital products', 'إدارة المشاريع التقنية والمنتجات الرقمية')}</h3>
+          <p>${t('I connect business needs with technical teams, from requirements and API integration to acceptance testing and delivery.', 'أربط احتياجات الأعمال بالفرق التقنية، من تحليل المتطلبات وتكامل واجهات API إلى اختبارات القبول والتسليم.')}</p>
+          ${primaryLink(localized('/about', ar), t('More about me', 'المزيد عني'))}
+        </div>
       </section>
-      <section class="wrap work-section" id="selected-work" aria-labelledby="selected"><div class="section-head" data-reveal><h2 id="selected">${t('Selected work', 'أعمال مختارة')}</h2><a href="${localized('/work', ar)}">${t('View all projects', 'عرض جميع المشاريع')}</a></div>${projectList()}</section>`,
+      <section class="wrap work-section" id="experience" aria-labelledby="experience-heading" data-reveal>
+        <div class="section-head"><h2 id="experience-heading">${t('Professional experience', 'الخبرة المهنية')}</h2><a href="${localized('/experience', ar)}">${t('View experience', 'عرض الخبرة')}</a></div>
+        <div class="profile-feature"><h3>${t('AMN · National Insurance Brokerage', 'أمّن · الشركة الوطنية لوساطة التأمين')}</h3><p>${t('Digital insurance product delivery, API integrations and user acceptance testing.', 'تسليم منتجات التأمين الرقمية، وتكامل واجهات API، واختبارات قبول المستخدم.')}</p></div>
+      </section>
+      <section class="wrap work-section" id="selected-work" aria-labelledby="selected"><div class="section-head" data-reveal><h2 id="selected">${t('Selected projects', 'مشاريع مختارة')}</h2><a href="${localized('/work', ar)}">${t('View all projects', 'عرض جميع المشاريع')}</a></div>${projectList()}</section>
+      <section class="wrap work-section" id="qualifications" aria-labelledby="qualifications-heading" data-reveal>
+        <div class="section-head"><h2 id="qualifications-heading">${t('Qualifications & learning', 'المؤهلات والتعلّم')}</h2><a href="${localized('/education', ar)}">${t('View qualifications', 'عرض المؤهلات')}</a></div>
+        <div class="profile-feature"><h3>${t('Bachelor’s degree in Computer Science', 'بكالوريوس في علوم الحاسب')}</h3><p>${t('Professional learning in Jira, business analysis and web development.', 'تعلّم مهني في جيرا وتحليل الأعمال وتطوير الويب.')}</p></div>
+      </section>`,
   },
   '/about': {
     title: t('About', 'نبذة عني'),
@@ -124,10 +136,25 @@ for (const p of entries) {
 for (const [path, profilePage] of Object.entries(profilePages)) {
   const title = t(...profilePage.title);
   const description = t(...profilePage.description);
+  const detail = path === '/experience' ? `
+    <section class="wrap profile-detail" aria-labelledby="tools-heading">
+      <div class="section-head"><h2 id="tools-heading">${t('Tools I use at work', 'أدوات أستخدمها في العمل')}</h2></div>
+      <div class="profile-feature"><h3>Jira</h3><p>${t('I use Jira to organize requests, assign work to the right team and follow up on acceptance-testing findings until retest.', 'أستخدم جيرا لتنظيم الطلبات وإسناد المهام للفريق المعني ومتابعة ملاحظات اختبار القبول حتى إعادة الاختبار.')}</p></div>
+      <div class="profile-feature"><h3>${t('Acceptance-testing workflow', 'سير عمل اختبار القبول')}</h3><p>${t('Example: log the finding → assign it to the responsible team → retest the fix → confirm closure.', 'مثال: تسجيل الملاحظة، ثم إسنادها للفريق المسؤول، ثم إعادة اختبار التصحيح وتأكيد الإغلاق.')}</p></div>
+    </section>` : path === '/education' ? `
+    <section class="wrap profile-detail" aria-labelledby="certificates-heading">
+      <div class="section-head"><h2 id="certificates-heading">${t('Certificates of completion', 'شهادات الإتمام')}</h2></div>
+      <div class="profile-feature"><h3>Get the most out of Jira</h3><p>${t('Atlassian · Completed', 'Atlassian · مكتملة')}</p></div>
+    </section>
+    <section class="wrap profile-detail" id="courses" aria-labelledby="courses-heading">
+      <div class="section-head"><h2 id="courses-heading">${t('Courses', 'الدورات')}</h2></div>
+      ${profilePages['/courses'].items.filter(([name]) => name !== 'Get the most out of Jira').map(([en, ar, detailEn, detailAr]) =>
+        `<div class="profile-feature"><h3>${t(en, ar)}</h3><p>${t(detailEn, detailAr)}</p></div>`).join('')}
+    </section>` : '';
   pages[path] = { title, description, body: `
     <section class="wrap inside"><h1>${title}<span class="period">.</span></h1><p class="lede">${description}</p></section>
     <section class="wrap facts">${profilePage.items.map(([titleEn, titleAr, detailEn, detailAr]) =>
-      `<div data-reveal><h2>${t(titleEn,titleAr)}</h2><p>${t(detailEn,detailAr)}</p></div>`).join('')}</section>` };
+      `<div data-reveal><h2>${t(titleEn,titleAr)}</h2><p>${t(detailEn,detailAr)}</p></div>`).join('')}</section>${detail}` };
 }
 return pages;
 }

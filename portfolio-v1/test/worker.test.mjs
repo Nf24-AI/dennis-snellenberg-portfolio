@@ -87,7 +87,7 @@ test('home shares the mobile portrait across viewports and serves valid WebP', a
 test('profile sections and the corresponding Arabic pages are served', async () => {
   for (const [route, english, arabic] of [
     ['/experience', 'Professional experience', 'الخبرة المهنية'],
-    ['/education', 'Education & certificates', 'المؤهلات والشهادات'],
+    ['/education', 'Qualifications', 'المؤهلات'],
     ['/courses', 'Courses', 'الدورات'],
     ['/work/atlas', 'Atlas Virtual Company', 'أطلس للشركات الافتراضية'],
   ]) {
