@@ -21,11 +21,6 @@ export function aboutPage(t, local, profile) {
         <h1 id="about-title">${t(...introduction.headline)}</h1>
         <p class="about-lede">${t(...introduction.summary)}</p>
       </div>
-      <figure class="about-portrait">
-        <img src="/about-portrait-720.webp" srcset="/about-portrait-360.webp 360w, /about-portrait-720.webp 706w"
-          sizes="(min-width: 1440px) 480px, (min-width: 900px) 35vw, 90vw" width="706" height="1536"
-          fetchpriority="high" decoding="async" alt="${t('Portrait of Nawaf Alshahri', 'صورة شخصية لنواف الشهري')}">
-      </figure>
     </section>
     <section id="about-identity" class="wrap about-section about-identity" aria-labelledby="about-identity-title">
       ${heading('about-identity-title', ['My identity', 'هويتي'], ['Different disciplines. One connected perspective.', 'مجالات متعددة، برؤية مترابطة.'])}
