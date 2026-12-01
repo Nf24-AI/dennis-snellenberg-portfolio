@@ -95,10 +95,10 @@ test('welcome plays on a fresh visit but not when navigating browser history', a
   }
 });
 
-test('home serves dedicated portrait artwork for compact and wide layouts', async () => {
+test('home shares the original portrait across compact and wide layouts', async () => {
   const document = await fetch('/').text();
   assert.match(document, /<body class="portrait-home">/);
-  assert.match(document, /<source media="\(min-width: 1024px\) and \(min-aspect-ratio: 6\/5\)" srcset="\/portrait-cutout\.webp">/);
+  assert.doesNotMatch(document, /<source[^>]+portrait-(?:desktop|cutout)\.webp/);
   assert.match(document, /<img[^>]+portrait-mobile\.webp/);
   assert.doesNotMatch(document, /portrait-desktop\.webp/);
   for (const size of ['mobile', 'desktop', 'cutout']) {
