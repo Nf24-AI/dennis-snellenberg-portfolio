@@ -122,6 +122,48 @@ menu.addEventListener('click', event => {
 });
 window.addEventListener('pagehide', resetMenu);
 
+window.addEventListener('pagereveal', event => {
+  const transition = event.viewTransition;
+  if (!transition || reduceMotion.matches) return;
+  root.classList.add('route-has-label');
+  const reset = () => root.classList.remove('route-has-label');
+  transition.finished.then(reset, reset);
+});
+
+const projectLinks = document.querySelectorAll('.project-link');
+if (projectLinks.length) {
+  const preview = document.createElement('div');
+  preview.className = 'project-pointer-preview';
+  preview.setAttribute('aria-hidden', 'true');
+  preview.hidden = true;
+  document.body.append(preview);
+
+  function hidePreview() {
+    preview.hidden = true;
+  }
+
+  for (const link of projectLinks) {
+    link.addEventListener('pointermove', event => {
+      if (!canAnimatePointer.matches || event.pointerType !== 'mouse') return;
+      if (preview.hidden) {
+        preview.replaceChildren(link.querySelector('.project-art').cloneNode(true));
+        preview.hidden = false;
+      }
+      const gutter = 12;
+      const x = Math.max(gutter, Math.min(event.clientX + 18, innerWidth - preview.offsetWidth - gutter));
+      const y = Math.max(gutter, Math.min(event.clientY + 18, innerHeight - preview.offsetHeight - gutter));
+      preview.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+    link.addEventListener('pointerleave', hidePreview);
+    link.addEventListener('click', hidePreview);
+  }
+
+  window.addEventListener('scroll', hidePreview, { passive: true });
+  window.addEventListener('resize', hidePreview);
+  window.addEventListener('pagehide', hidePreview);
+  canAnimatePointer.addEventListener('change', hidePreview);
+}
+
 const hero = document.querySelector('.hero');
 if (hero) {
   const canMoveName = matchMedia('(prefers-reduced-motion: no-preference)');

@@ -64,7 +64,7 @@ const pages = {
     body: `
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-media">
-          <img src="/portrait-mobile.webp" alt="${t('Portrait of Nawaf Alshehri in Saudi attire', 'صورة نواف الشهري بالثوب والشماغ السعودي')}" width="941" height="1672" fetchpriority="high">
+          <img src="/portrait-cutout.webp" alt="${t('Portrait of Nawaf Alshehri in Saudi attire', 'صورة نواف الشهري بالثوب والشماغ السعودي')}" width="941" height="1672" fetchpriority="high">
         </div>
         <div class="hero-copy">
           <h1 id="hero-title">${t('Nawaf Alshehri', 'نواف الشهري')}<span class="period">.</span></h1>
@@ -237,13 +237,13 @@ export function layout(page, path) {
 </head>
 <body${home ? ' class="portrait-home"' : ''}>
   ${home ? welcome : ''}
-  <div class="route-curtain" aria-hidden="true"></div>
+  <div class="route-curtain" aria-hidden="true"><span>${home ? t('Home','الرئيسية') : page.title}</span></div>
   <a href="#main" class="skip">${t('Skip to content','انتقل إلى المحتوى')}</a>
   <header class="masthead">
     <a class="brand" href="${localized('/',ar)}" aria-label="${t('NA. — Nawaf Alshehri home','الرئيسية — نواف الشهري')}">NA<span>.</span></a>
     <div class="masthead-actions">
       <nav class="masthead-links" aria-label="${t('Main navigation','التنقل الرئيسي')}">${nav}</nav>${home ? '' : language}
-      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu" hidden>${t('Menu','القائمة')}</button>
+      <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu" hidden><span class="menu-toggle-label">${t('Menu','القائمة')}</span><span class="menu-toggle-icon" aria-hidden="true"></span></button>
     </div>
     <noscript><nav aria-label="${t('Main navigation','التنقل الرئيسي')}">${nav}</nav></noscript>
   </header>
