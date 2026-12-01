@@ -7,6 +7,19 @@ export const sections = [
 ];
 
 export const arabicProjects = {
+  khatwa: {
+    name: 'خطوة',
+    category: 'تصوّر منتج · منصة تعلّم موجّه',
+    summary: 'تصوّر لمنصة ثنائية اللغة تساعد المتعلّمين على تطبيق مهام إدارة المشاريع وتحليل الأعمال.',
+    role: 'حدّدت متطلبات المنتج، ووثّقت رحلات المستخدم وخصائص متابعة التقدّم.',
+    approach: 'قسّمت المهام إلى خطوات قابلة للتنفيذ مع قوائم تحقق وأمثلة ومعايير واضحة للإتمام.',
+  },
+  waf: {
+    category: 'تصوّر منتج · تطبيق إنتاجية شخصية',
+    summary: 'تصوّر لتطبيق يجمع ترتيب الأولويات وتخصيص الوقت وجلسات التركيز وتنظيم الاجتماعات.',
+    role: 'حدّدت وظائف المنتج، ووثّقت تدفقات الاستخدام ومتطلبات إدارة المهام.',
+    approach: 'شملت المتطلبات جدولة المهام وفق الأولوية، وتنظيم جلسات التركيز، والنسخ الاحتياطي ومزامنة البيانات.',
+  },
   wordloop: {
     category: 'منتج رقمي · تعلّم اللغات',
     summary: 'تطبيق لممارسة المفردات ومراجعتها بمرور الوقت.',
@@ -23,29 +36,51 @@ export const arabicProjects = {
   },
 };
 
-export const profilePages = {
-  '/experience': {
-    title: ['Professional experience', 'الخبرة المهنية'],
-    description: ['Digital products, API integrations and delivery in insurance brokerage.', 'المنتجات الرقمية وتكامل الأنظمة وتسليم المشاريع في وساطة التأمين.'],
-    items: [
-      ['Digital products and delivery', 'المنتجات الرقمية وتسليم المشاريع', 'Coordinate delivery and user acceptance testing for digital insurance products, including SME medical insurance.', 'أنسّق تسليم منتجات التأمين الرقمية واختبارات قبول المستخدم، ومنها التأمين الطبي للمنشآت الصغيرة والمتوسطة.'],
-      ['Business analysis and integrations', 'تحليل الأعمال وتكامل الأنظمة', 'Translate business needs into requirements and coordinate API integrations with technical teams and partners.', 'أحوّل احتياجات الأعمال إلى متطلبات وأنسّق تكامل واجهات API مع الفرق التقنية والشركاء.'],
+export const experience = [
+  {
+    role: ['Product Owner', 'مالك منتج'],
+    employer: ['National Insurance Brokers (AMN)', 'الشركة الوطنية لوساطة التأمين (أمّن)'],
+    period: ['July 2026 – Present', 'يوليو 2026 – الآن'],
+    details: [
+      ['Translate business needs into product requirements, customer journeys and implementation plans for digital insurance.', 'أحوّل احتياجات الأعمال إلى متطلبات للمنتج، ورحلات للعميل، وخطط تنفيذ لمبادرات التأمين الرقمي.'],
+      ['Coordinate insurer integrations with business and technical teams through testing and launch preparation.', 'أنسّق أعمال الربط مع شركات التأمين ومع فرق الأعمال والتقنية خلال الاختبار والتحضير للإطلاق.'],
+      ['Track milestones, dependencies and blockers and report progress and decisions needed to management.', 'أتابع مراحل المشاريع والاعتماديات والعوائق، وأرفع للإدارة تقدم العمل والقرارات المطلوبة.'],
+      ['Develop business cases and evaluate partnership costs, commission margins and commercial viability.', 'أعدّ دراسات الجدوى وأقيّم تكاليف الشراكات وهوامش العمولات وجدواها التجارية.'],
     ],
   },
-  '/education': {
-    title: ['Qualifications', 'المؤهلات'],
-    description: ['Education, certificates of completion and professional learning.', 'التعليم وشهادات الإتمام والتعلّم المهني.'],
-    items: [
-      ['Computer Science', 'علوم الحاسب', 'Bachelor’s degree in Computer Science.', 'درجة البكالوريوس في علوم الحاسب.'],
+  {
+    role: ['AI Engineer', 'مهندس ذكاء اصطناعي'],
+    employer: ['SDAIA / SauTech', 'سدايا / SauTech'],
+    period: ['September 2024 – January 2025', 'سبتمبر 2024 – يناير 2025'],
+    details: [
+      ['Explored speech AI technologies and their potential applications in services.', 'استكشفت تقنيات الذكاء الاصطناعي المرتبطة بالكلام وتطبيقاتها المحتملة في الخدمات.'],
+      ['Analyzed data to identify improvements and worked with multidisciplinary teams to align technical work with user needs.', 'حلّلت البيانات لتحديد فرص التحسين، وتعاونت مع فرق متعددة التخصصات لمواءمة العمل التقني مع احتياجات المستخدمين.'],
     ],
   },
-  '/courses': {
-    title: ['Courses', 'الدورات'],
-    description: ['Learning in Jira, business analysis and web development.', 'التعلّم في جيرا وتحليل الأعمال وتطوير الويب.'],
-    items: [
-      ['Get the most out of Jira', 'الاستخدام الأمثل لجيرا', 'Atlassian learning series.', 'سلسلة دورات من Atlassian.'],
-      ['Business Analysis', 'تحليل الأعمال', 'IBM SkillsBuild.', 'IBM SkillsBuild.'],
-      ['My First Web Page', 'صفحتي الأولى على الويب', 'Holberton.', 'Holberton.'],
+  {
+    role: ['IT Specialist', 'أخصائي تقنية معلومات'],
+    employer: ['Ministry of Education', 'وزارة التعليم'],
+    period: ['May 2023 – August 2023', 'مايو 2023 – أغسطس 2023'],
+    details: [
+      ['Upgraded computer hardware and streamlined departmental reporting using Microsoft Excel.', 'طوّرت أجهزة الحاسب وحسّنت إعداد تقارير الإدارة باستخدام Microsoft Excel.'],
+      ['Supported technical system integration with the Maintenance Department.', 'دعمت ربط الأنظمة التقنية مع إدارة الصيانة.'],
     ],
   },
-};
+];
+
+export const skills = [
+  ['Business analysis', 'تحليل الأعمال', 'Requirements, business cases, customer journeys and commercial analysis.', 'تحليل المتطلبات، ودراسات الجدوى، ورحلات العملاء، والتحليل التجاري.'],
+  ['Product and project delivery', 'إدارة المنتجات وتسليم المشاريع', 'Project coordination, progress reporting, dependency tracking and stakeholder management.', 'تنسيق المشاريع، وإعداد تقارير التقدّم، ومتابعة الاعتماديات، وإدارة أصحاب المصلحة.'],
+  ['Systems integration', 'تكامل الأنظمة', 'API and integration testing, Postman and launch preparation.', 'اختبار واجهات API وتكامل الأنظمة، واستخدام Postman، والتحضير للإطلاق.'],
+  ['Programming and data', 'البرمجة والبيانات', 'Python fundamentals, SQL and database concepts.', 'أساسيات Python، ولغة SQL، ومفاهيم قواعد البيانات.'],
+  ['Tools and frameworks', 'الأدوات وأطر العمل', 'Jira, Microsoft Excel, Agile and Scrum.', 'Jira وMicrosoft Excel وAgile وScrum.'],
+];
+
+export const learning = [
+  ['Agile Scrum Master', 'Agile Scrum Master', 'Tuwaiq Academy · Certificate of attendance', 'أكاديمية طويق · شهادة حضور'],
+  ['Data Fundamentals', 'أساسيات البيانات', 'IBM', 'IBM'],
+  ['Cybersecurity', 'الأمن السيبراني', 'Cisco · Fundamentals', 'Cisco · الأساسيات'],
+  ['Technical Support', 'الدعم الفني', 'IBM', 'IBM'],
+  ['Web3', 'Web3', 'IT GEEK · Introduction to blockchain and decentralized technologies', 'IT GEEK · مقدمة في البلوك تشين والتقنيات اللامركزية'],
+  ['Get the most out of Jira', 'Get the most out of Jira', 'Atlassian · Learning path completion', 'Atlassian · شهادة إتمام المسار'],
+];

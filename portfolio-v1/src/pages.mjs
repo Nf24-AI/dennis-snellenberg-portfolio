@@ -1,7 +1,23 @@
-import { arabicProjects, profilePages, sections } from './copy.mjs';
+import { arabicProjects, experience, learning, sections, skills } from './copy.mjs';
 
 const profile = 'https://github.com/Nf24-AI';
 const projects = [
+  {
+    slug: 'khatwa',
+    name: 'Khatwa',
+    category: 'Product concept · Guided learning',
+    summary: 'A bilingual platform concept for applying project management and business analysis through guided tasks.',
+    role: 'Defined the product requirements and documented user journeys and progress-tracking features.',
+    approach: 'Structured tasks around actionable checklists, examples and clear completion criteria.',
+  },
+  {
+    slug: 'waf',
+    name: 'WAF',
+    category: 'Product concept · Personal productivity',
+    summary: 'A productivity app concept combining task prioritization, time blocking, focus sessions and meeting organization.',
+    role: 'Defined the application features and documented task-management requirements and workflows.',
+    approach: 'Specified priority-based scheduling, focus sessions, data backup and synchronization.',
+  },
   {
     slug: 'wordloop',
     name: 'WordLoop',
@@ -48,10 +64,14 @@ function makePages(ar) {
 const t = (en, arabic) => ar ? arabic : en;
 const entries = projects.map(project => ar ? { ...project, ...arabicProjects[project.slug] } : project);
 
-function projectList(heading = 'h3') {
-  return '<div class="projects">' + entries.map(p => `
+function projectVisual(project) {
+  return project.visual || `<div class="tile-mark concept-title" dir="auto">${project.name}</div>`;
+}
+
+function projectList(heading = 'h3', visibleProjects = entries) {
+  return '<div class="projects">' + visibleProjects.map(p => `
     <article class="project" data-reveal><a href="${localized('/work/' + p.slug, ar)}" class="project-link">
-      <div class="project-art ${p.slug}" data-project-art="${p.slug}" aria-hidden="true">${p.visual}</div>
+      <div class="project-art ${p.slug}" data-project-art="${p.slug}" aria-hidden="true">${projectVisual(p)}</div>
       <div class="project-caption"><div><${heading}>${p.name}</${heading}><p>${p.category}</p></div></div>
       <p class="project-description">${p.summary}</p>
     </a></article>`).join('') + '</div>';
@@ -81,36 +101,40 @@ const pages = {
       </section>
       <section class="wrap intro" aria-labelledby="intro-heading" data-reveal>
         <h2 id="intro-heading">${t('About me', 'نبذة عني')}</h2><div>
-          <h3>${t('Technical project management and digital products', 'إدارة المشاريع التقنية والمنتجات الرقمية')}</h3>
-          <p>${t('I connect business needs with technical teams, from requirements and API integration to acceptance testing and delivery.', 'أربط احتياجات الأعمال بالفرق التقنية، من تحليل المتطلبات وتكامل واجهات API إلى اختبارات القبول والتسليم.')}</p>
+          <h3>${t('Product Owner with a Computer Science background', 'مالك منتج بخلفية في علوم الحاسب')}</h3>
+          <p>${t('I turn business needs into product requirements and coordinate integrations, testing and launch preparation for digital insurance.', 'أحوّل احتياجات الأعمال إلى متطلبات للمنتج، وأنسّق تكامل الأنظمة والاختبارات والتحضير لإطلاق منتجات التأمين الرقمية.')}</p>
           ${primaryLink(localized('/about', ar), t('More about me', 'المزيد عني'))}
         </div>
       </section>
       <section class="wrap work-section" id="experience" aria-labelledby="experience-heading" data-reveal>
         <div class="section-head"><h2 id="experience-heading">${t('Professional experience', 'الخبرة المهنية')}</h2><a href="${localized('/experience', ar)}">${t('View experience', 'عرض الخبرة')}</a></div>
-        <div class="profile-feature"><h3>${t('AMN · National Insurance Brokerage', 'أمّن · الشركة الوطنية لوساطة التأمين')}</h3><p>${t('Digital insurance product delivery, API integrations and user acceptance testing.', 'تسليم منتجات التأمين الرقمية، وتكامل واجهات API، واختبارات قبول المستخدم.')}</p></div>
+        <div class="profile-feature"><h3>${t('Product Owner · National Insurance Brokers (AMN)', 'مالك منتج · الشركة الوطنية لوساطة التأمين (أمّن)')}</h3><p>${t('Since July 2026 · Product requirements, insurer integrations and launch preparation.', 'منذ يوليو 2026 · متطلبات المنتجات، والربط مع شركات التأمين، والتحضير للإطلاق.')}</p></div>
       </section>
-      <section class="wrap work-section" id="selected-work" aria-labelledby="selected"><div class="section-head" data-reveal><h2 id="selected">${t('Selected projects', 'مشاريع مختارة')}</h2><a href="${localized('/work', ar)}">${t('View all projects', 'عرض جميع المشاريع')}</a></div>${projectList()}</section>
+      <section class="wrap work-section" id="selected-work" aria-labelledby="selected"><div class="section-head" data-reveal><h2 id="selected">${t('Selected projects', 'مشاريع مختارة')}</h2><a href="${localized('/work', ar)}">${t('View all projects', 'عرض جميع المشاريع')}</a></div>${projectList('h3', entries.filter(project => ['khatwa', 'wordloop'].includes(project.slug)))}</section>
       <section class="wrap work-section" id="qualifications" aria-labelledby="qualifications-heading" data-reveal>
         <div class="section-head"><h2 id="qualifications-heading">${t('Qualifications & learning', 'المؤهلات والتعلّم')}</h2><a href="${localized('/education', ar)}">${t('View qualifications', 'عرض المؤهلات')}</a></div>
-        <div class="profile-feature"><h3>${t('Bachelor’s degree in Computer Science', 'بكالوريوس في علوم الحاسب')}</h3><p>${t('Professional learning in Jira, business analysis and web development.', 'تعلّم مهني في جيرا وتحليل الأعمال وتطوير الويب.')}</p></div>
+        <div class="profile-feature"><h3>${t('Bachelor’s degree in Computer Science', 'بكالوريوس في علوم الحاسب')}</h3><p>${t('King Khalid University · 2024 · Graduated with honors.', 'جامعة الملك خالد · 2024 · تخرجت بمرتبة الشرف.')}</p></div>
       </section>`,
   },
   '/about': {
     title: t('About', 'نبذة عني'),
     description: t('Nawaf Alshehri is based in Riyadh and works across technology, product delivery, business analysis and integrations.', 'نواف الشهري، أعمل في الرياض على التقنية وتسليم المنتجات وتحليل الأعمال والتكاملات.'),
     body: `
-      <section class="wrap inside"><p class="kicker">${t('About / Nawaf Alshehri', 'نبذة / نواف الشهري')}</p><h1>${t('From requirements to delivery', 'من المتطلبات إلى التسليم')}<span class="period">.</span></h1><p class="lede">${t('I work where business requirements, engineering decisions, and customer needs meet.', 'أعمل عند نقطة التقاء متطلبات الأعمال والقرارات التقنية واحتياجات العملاء.')}</p></section>
-      <section class="wrap facts" aria-label="${t('Professional background', 'الخلفية المهنية')}">
-        <div><h2>${t('How I work', 'كيف أعمل')}</h2><p>${t('I translate business requirements into clear delivery decisions, coordinate API integrations, and validate that workflows behave as intended before launch.', 'أحوّل متطلبات الأعمال إلى قرارات تنفيذ واضحة، وأنسّق ربط واجهات API، وأختبر سير العمل قبل الإطلاق.')}</p></div>
-        <div><h2>${t('Education', 'التعليم')}</h2><p>${t('Bachelor’s degree in Computer Science.', 'بكالوريوس في علوم الحاسب.')}</p></div>
-        <div><h2>${t('Focus areas', 'مجالات التركيز')}</h2><ul><li>${t('Technical project and product delivery', 'تسليم المشاريع والمنتجات التقنية')}</li><li>${t('Business analysis and API integrations', 'تحليل الأعمال وتكامل واجهات API')}</li><li>${t('Digital transformation and applied AI', 'التحول الرقمي وتطبيقات الذكاء الاصطناعي')}</li></ul></div>
+      <section class="wrap inside"><p class="kicker">${t('About / Nawaf Hassan Alshehri', 'نبذة / نواف حسن الشهري')}</p><h1>${t('From requirements to delivery', 'من المتطلبات إلى التسليم')}<span class="period">.</span></h1><p class="lede">${t('I work in product ownership, business analysis and project delivery, with experience evaluating partnerships and coordinating launch preparation.', 'أعمل في إدارة المنتجات وتحليل الأعمال وتسليم المشاريع، ولدي خبرة في تقييم الشراكات وتنسيق التحضير للإطلاق.')}</p></section>
+      <section class="wrap profile-detail" aria-labelledby="skills-heading">
+        <div class="section-head"><h2 id="skills-heading">${t('Skills & tools', 'المهارات والأدوات')}</h2></div>
+        ${profileItems(skills)}
+      </section>
+      <section class="wrap profile-detail" aria-labelledby="languages-heading">
+        <div class="section-head"><h2 id="languages-heading">${t('Languages', 'اللغات')}</h2></div>
+        <p>${t('Arabic · Native', 'العربية · اللغة الأم')}</p>
+        <p>${t('English · Intermediate (technical)', 'الإنجليزية · متوسط في السياقات التقنية')}</p>
       </section>`,
   },
   '/work': {
     title: t('Selected work', 'أعمال مختارة'),
-    description: t('Explore WordLoop and Atlas Virtual Company, two digital projects by Nawaf Alshehri.', 'تعرّف على مشروعَي WordLoop وأطلس من نواف الشهري.'),
-    body: `<section class="wrap inside"><p class="kicker">${t('Portfolio / Digital products', 'الأعمال / منتجات رقمية')}</p><h1>${t('Selected work', 'أعمال مختارة')}<span class="period">.</span></h1><p class="lede">${t('A vocabulary practice app and a prototype for exploring a virtual workplace.', 'تطبيق لممارسة المفردات ونموذج أولي لاستكشاف مكان عمل افتراضي.')}</p></section><section class="wrap work-section" aria-label="${t('Projects', 'المشاريع')}">${projectList('h2')}</section>`,
+    description: t('Explore the Khatwa and WAF product concepts, WordLoop, and the Atlas virtual office prototype.', 'تعرّف على تصوّري خطوة وWAF، وتطبيق WordLoop، ونموذج المكتب الافتراضي أطلس.'),
+    body: `<section class="wrap inside"><p class="kicker">${t('Portfolio / Digital products', 'الأعمال / منتجات رقمية')}</p><h1>${t('Selected work', 'أعمال مختارة')}<span class="period">.</span></h1><p class="lede">${t('Product concepts and prototypes in learning, productivity and virtual collaboration.', 'تصوّرات منتجات ونماذج أولية في التعلّم والإنتاجية والتعاون الافتراضي.')}</p></section><section class="wrap work-section" aria-label="${t('Projects', 'المشاريع')}">${projectList('h2')}</section>`,
   },
   '/contact': {
     title: t('Contact', 'التواصل'),
@@ -124,38 +148,59 @@ for (const p of entries) {
     title: p.name,
     description: p.summary,
     body: `<section class="wrap inside"><a class="kicker" href="${localized('/work', ar)}">${t('Selected work', 'أعمال مختارة')}</a><h1>${p.name}<span class="period">.</span></h1><p class="lede">${p.summary}</p></section>
-      <div class="wrap project-detail"><div class="project-art ${p.slug}" data-project-art="${p.slug}" aria-hidden="true">${p.visual}</div></div>
+      <div class="wrap project-detail"><div class="project-art ${p.slug}" data-project-art="${p.slug}" aria-hidden="true">${projectVisual(p)}</div></div>
       <section class="wrap facts" aria-label="${t('Project overview', 'نظرة على المشروع')}">
-        <div><h2>${t('The problem', 'المشكلة')}</h2><p>${p.problem}</p></div>
+        <div><h2>${p.role ? t('My role', 'دوري') : t('The problem', 'المشكلة')}</h2><p>${p.role || p.problem}</p></div>
         <div><h2>${t('The approach', 'النهج')}</h2><p>${p.approach}</p></div>
-        <div><h2>${t('Technology', 'التقنيات')}</h2><p>${p.technologies}</p>${primaryLink(p.link, t('View source on GitHub', 'عرض الشيفرة على GitHub'))}</div>
+        ${p.link ? `<div><h2>${t('Technology', 'التقنيات')}</h2><p>${p.technologies}</p>${primaryLink(p.link, t('View source on GitHub', 'عرض الشيفرة على GitHub'))}</div>` : ''}
       </section>`,
   };
 }
 
-for (const [path, profilePage] of Object.entries(profilePages)) {
-  const title = t(...profilePage.title);
-  const description = t(...profilePage.description);
-  const detail = path === '/experience' ? `
-    <section class="wrap profile-detail" aria-labelledby="tools-heading">
-      <div class="section-head"><h2 id="tools-heading">${t('Tools I use at work', 'أدوات أستخدمها في العمل')}</h2></div>
-      <div class="profile-feature"><h3>Jira</h3><p>${t('I use Jira to organize requests, assign work to the right team and follow up on acceptance-testing findings until retest.', 'أستخدم جيرا لتنظيم الطلبات وإسناد المهام للفريق المعني ومتابعة ملاحظات اختبار القبول حتى إعادة الاختبار.')}</p></div>
-      <div class="profile-feature"><h3>${t('Acceptance-testing workflow', 'سير عمل اختبار القبول')}</h3><p>${t('Example: log the finding → assign it to the responsible team → retest the fix → confirm closure.', 'مثال: تسجيل الملاحظة، ثم إسنادها للفريق المسؤول، ثم إعادة اختبار التصحيح وتأكيد الإغلاق.')}</p></div>
-    </section>` : path === '/education' ? `
-    <section class="wrap profile-detail" aria-labelledby="certificates-heading">
-      <div class="section-head"><h2 id="certificates-heading">${t('Certificates of completion', 'شهادات الإتمام')}</h2></div>
-      <div class="profile-feature"><h3>Get the most out of Jira</h3><p>${t('Atlassian · Completed', 'Atlassian · مكتملة')}</p></div>
-    </section>
-    <section class="wrap profile-detail" id="courses" aria-labelledby="courses-heading">
-      <div class="section-head"><h2 id="courses-heading">${t('Courses', 'الدورات')}</h2></div>
-      ${profilePages['/courses'].items.filter(([name]) => name !== 'Get the most out of Jira').map(([en, ar, detailEn, detailAr]) =>
-        `<div class="profile-feature"><h3>${t(en, ar)}</h3><p>${t(detailEn, detailAr)}</p></div>`).join('')}
-    </section>` : '';
-  pages[path] = { title, description, body: `
-    <section class="wrap inside"><h1>${title}<span class="period">.</span></h1><p class="lede">${description}</p></section>
-    <section class="wrap facts">${profilePage.items.map(([titleEn, titleAr, detailEn, detailAr]) =>
-      `<div data-reveal><h2>${t(titleEn,titleAr)}</h2><p>${t(detailEn,detailAr)}</p></div>`).join('')}</section>${detail}` };
+function profileItems(items) {
+  return items.map(([en, arabic, infoEn, infoAr]) =>
+    `<div class="profile-feature"><h3>${t(en, arabic)}</h3><p>${t(infoEn, infoAr)}</p></div>`).join('');
 }
+
+function profileHeading(title, description) {
+  return `<section class="wrap inside"><h1>${title}<span class="period">.</span></h1><p class="lede">${description}</p></section>`;
+}
+
+const courseSection = `<section class="wrap profile-detail" id="courses" aria-labelledby="courses-heading">
+  <div class="section-head"><h2 id="courses-heading">${t('Training & course certificates', 'التدريب وشهادات الدورات')}</h2></div>
+  ${profileItems(learning)}
+</section>`;
+
+pages['/experience'] = {
+  title: t('Professional experience', 'الخبرة المهنية'),
+  description: t('Product ownership, applied AI and IT support.', 'إدارة المنتجات والذكاء الاصطناعي التطبيقي والدعم التقني.'),
+  body: profileHeading(t('Professional experience', 'الخبرة المهنية'), t('Product ownership, applied AI and IT support.', 'إدارة المنتجات والذكاء الاصطناعي التطبيقي والدعم التقني.')) + `
+    <section class="wrap profile-detail" aria-label="${t('Work history', 'الخبرة العملية')}">
+      ${experience.map(({role, employer, period, details}) => `<article class="profile-feature">
+        <p class="kicker">${t(...period)}</p>
+        <h2>${t(...role)}</h2>
+        <p>${t(...employer)}</p>
+        <ul>${details.map(item => `<li>${t(...item)}</li>`).join('')}</ul>
+      </article>`).join('')}
+    </section>`,
+};
+
+pages['/education'] = {
+  title: t('Qualifications', 'المؤهلات'),
+  description: t('Education, professional registration and training.', 'التعليم والتسجيل المهني والتدريب.'),
+  body: profileHeading(t('Qualifications', 'المؤهلات'), t('Education, professional registration and training.', 'التعليم والتسجيل المهني والتدريب.')) + `
+    <section class="wrap facts" aria-label="${t('Education and professional registration', 'التعليم والتسجيل المهني')}">
+      <div><h2>${t('BSc in Computer Science', 'بكالوريوس علوم الحاسب')}</h2><p>${t('King Khalid University · 2024 · Graduated with honors', 'جامعة الملك خالد · 2024 · مرتبة الشرف')}</p><p>${t('GPA: 4.53 out of 5.00', 'المعدل 4.53 من 5.00')}</p></div>
+      <div><h2>${t('Saudi Council of Engineers', 'الهيئة السعودية للمهندسين')}</h2><p>${t('Professional registration as a Computer Science Specialist.', 'تسجيل مهني بصفة أخصائي علوم حاسب.')}</p></div>
+    </section>` + courseSection,
+};
+
+pages['/courses'] = {
+  title: t('Courses', 'الدورات'),
+  description: t('Training and course certificates across project delivery, data and technology.', 'التدريب وشهادات الدورات في إدارة المشاريع والبيانات والتقنية.'),
+  body: profileHeading(t('Courses', 'الدورات'), t('Training in project delivery, data and technology.', 'تدريب في إدارة المشاريع والبيانات والتقنية.')) + courseSection,
+};
+
 return pages;
 }
 
