@@ -132,6 +132,15 @@ if ('IntersectionObserver' in window) {
 }
 menuToggle.addEventListener('click', () => { menu.showModal(); });
 menu.querySelector('.menu-close').addEventListener('click', closeMenu);
+if (document.body.classList.contains('portrait-home')) {
+  menu.querySelector('nav a[aria-current="page"]').addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (menu.classList.contains('is-closing')) return;
+    menu.addEventListener('close', () => window.scrollTo({ top: 0 }), { once: true });
+    closeMenu();
+  });
+}
 menu.addEventListener('cancel', event => {
   event.preventDefault();
   closeMenu();
