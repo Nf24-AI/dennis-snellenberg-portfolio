@@ -257,28 +257,37 @@ noscript nav { flex-wrap: wrap; }
 .hero-copy .period { color: #b6c0ff; }
 .hero-details {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(.55rem, 1.6vw, 1rem);
   grid-row: 2;
 }
-.hero-details p { font-size: clamp(1.05rem, 2.3vw, 1.65rem); font-weight: 400; }
-.hero-details div > span { display: block; margin-top: .45rem; font-size: .875rem; color: #e9eaeb; }
-.hero-work-link, .hero-details .language-link {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
+.hero-location { color: #e9eaeb; font-size: clamp(.875rem, 1.05vw, 1rem); }
+.hero-details .language-link {
   min-width: 44px;
-  min-height: 44px;
   padding-inline: .35rem;
   border: 0;
   background: transparent;
   color: white;
-  text-decoration: none;
 }
-.hero-work-link { font-size: 1.65rem; }
-.hero-details .language-link svg { inline-size: 1.9rem; block-size: 1.9rem; }
-.hero-work-link:hover, .hero-details .language-link:hover { color: #b6c0ff; }
+.hero-details .language-link svg {
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  transform: rotate(-14deg);
+}
+.hero-details .language-link:hover { color: #b6c0ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-details .globe-meridian {
+    transform-origin: center;
+    transform-box: view-box;
+    animation: globe-spin 3.6s ease-in-out infinite;
+  }
+  @keyframes globe-spin {
+    0%, 100% { transform: scaleX(1); }
+    25%, 75% { transform: scaleX(.06); }
+    50% { transform: scaleX(1.85); }
+  }
+}
 .portrait-home .menu-toggle:not(.is-floating) {
   border-color: transparent;
   padding-inline: .35rem;
@@ -303,7 +312,6 @@ noscript nav { flex-wrap: wrap; }
       linear-gradient(180deg, #b1b4bc27, transparent 50%);
   }
   .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 6.5rem); }
-  .hero-details p { font-size: clamp(1rem, 3.8vw, 1.45rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .site-menu[open] .menu-panel { animation: menu-in .42s var(--ease) both; }
