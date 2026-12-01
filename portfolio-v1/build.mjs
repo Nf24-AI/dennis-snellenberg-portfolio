@@ -7,10 +7,13 @@ const text = pathname => readFile(file(pathname), 'utf8');
 const html = 'text/html; charset=utf-8';
 const records = Object.fromEntries(Object.entries(pages).map(([path, page]) => [path, [html, layout(page, path)]]));
 records['/site.css'] = ['text/css; charset=utf-8', await text('src/site.css')];
+records['/about.css'] = ['text/css; charset=utf-8', await text('src/about.css')];
 records['/site.js'] = ['text/javascript; charset=utf-8', await text('src/site.js')];
-for (const image of ['riyadh.webp', 'portrait-desktop.webp', 'portrait-mobile.webp', 'portrait-cutout.webp']) {
+for (const image of ['riyadh.webp', 'portrait-desktop.webp', 'portrait-mobile.webp', 'portrait-cutout.webp', 'about-portrait-360.webp', 'about-portrait-720.webp', 'about-logo-tuwaiq.webp', 'about-logo-sdaia.webp', 'about-swimming.webp']) {
   records['/' + image] = ['image/webp', (await readFile(file('src/' + image))).toString('base64')];
 }
+records['/about-logo-moe.svg'] = ['image/svg+xml', await text('src/about-logo-moe.svg')];
+records['/nawaf-resume.pdf'] = ['application/pdf', (await readFile(file('src/nawaf-resume.pdf'))).toString('base64')];
 for (const weight of [400, 500]) {
   const fontPath = 'fonts/plex-arabic-' + weight + '.woff2';
   records['/' + fontPath] = ['font/woff2', (await readFile(file('src/' + fontPath))).toString('base64')];
