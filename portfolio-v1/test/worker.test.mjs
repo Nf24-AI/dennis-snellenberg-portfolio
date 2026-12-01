@@ -8,7 +8,7 @@ const fetch = (path, method = 'GET') => worker.fetch(new Request('https://exampl
 
 for (const [path, expected] of [
   ['/', 'Nawaf'],
-  ['/about', 'From requirements to delivery'],
+  ['/about', 'About Nawaf'],
   ['/work', 'Selected work'],
   ['/work/wordloop', 'WordLoop'],
   ['/work/atlas', 'Atlas Virtual Company'],

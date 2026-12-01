@@ -38,9 +38,11 @@ export const arabicProjects = {
 
 export const experience = [
   {
-    role: ['Product Owner', 'مالك منتج'],
+    role: ['Health Insurance Product Owner', 'مالك منتج التأمين الطبي'],
     employer: ['National Insurance Brokers (AMN)', 'الشركة الوطنية لوساطة التأمين (أمّن)'],
     period: ['July 2026 – Present', 'يوليو 2026 – الآن'],
+    current: true,
+    overview: ['I own the business and technical sides of the product. I define requirements, coordinate integrations and testing with technical teams and insurers, and manage related projects through launch preparation.', 'أتولى مسؤولية المنتج من جانبَي الأعمال والتقنية. أحدّد متطلباته، وأنسّق الربط والاختبارات مع الفرق التقنية وشركات التأمين، وأتابع تنفيذ المشاريع المرتبطة به حتى الجاهزية للإطلاق.'],
     details: [
       ['Translate business needs into product requirements, customer journeys and implementation plans for digital insurance.', 'أحوّل احتياجات الأعمال إلى متطلبات للمنتج، ورحلات للعميل، وخطط تنفيذ لمبادرات التأمين الرقمي.'],
       ['Coordinate insurer integrations with business and technical teams through testing and launch preparation.', 'أنسّق أعمال الربط مع شركات التأمين ومع فرق الأعمال والتقنية خلال الاختبار والتحضير للإطلاق.'],
@@ -50,8 +52,9 @@ export const experience = [
   },
   {
     role: ['AI Engineer', 'مهندس ذكاء اصطناعي'],
-    employer: ['SDAIA / SauTech', 'سدايا / SauTech'],
+    employer: ['Suatech project · SDAIA', 'مشروع «صوتك» التابع لسدايا'],
     period: ['September 2024 – January 2025', 'سبتمبر 2024 – يناير 2025'],
+    overview: ['I analyzed data and explored speech AI applications. This work deepened my interest in applying AI to products and services.', 'حلّلت البيانات واستكشفت تطبيقات تقنيات الكلام. ومن هذه التجربة تعمّق اهتمامي بتطبيق الذكاء الاصطناعي في المنتجات والخدمات.'],
     details: [
       ['Explored speech AI technologies and their potential applications in services.', 'استكشفت تقنيات الذكاء الاصطناعي المرتبطة بالكلام وتطبيقاتها المحتملة في الخدمات.'],
       ['Analyzed data to identify improvements and worked with multidisciplinary teams to align technical work with user needs.', 'حلّلت البيانات لتحديد فرص التحسين، وتعاونت مع فرق متعددة التخصصات لمواءمة العمل التقني مع احتياجات المستخدمين.'],
@@ -61,6 +64,7 @@ export const experience = [
     role: ['IT Specialist', 'أخصائي تقنية معلومات'],
     employer: ['Ministry of Education', 'وزارة التعليم'],
     period: ['May 2023 – August 2023', 'مايو 2023 – أغسطس 2023'],
+    overview: ['I upgraded computer hardware, improved reporting with Excel, and supported systems integration with the Maintenance Department.', 'عملت على ترقية أجهزة الحاسب، وتحسين إعداد التقارير باستخدام Excel، ودعم ربط الأنظمة مع إدارة الصيانة.'],
     details: [
       ['Upgraded computer hardware and streamlined departmental reporting using Microsoft Excel.', 'طوّرت أجهزة الحاسب وحسّنت إعداد تقارير الإدارة باستخدام Microsoft Excel.'],
       ['Supported technical system integration with the Maintenance Department.', 'دعمت ربط الأنظمة التقنية مع إدارة الصيانة.'],

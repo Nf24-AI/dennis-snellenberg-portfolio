@@ -99,16 +99,19 @@ const pages = {
           ${languageLink('/', ar, false)}
         </div>
       </section>
-      <section class="wrap intro" aria-labelledby="intro-heading" data-reveal>
-        <h2 id="intro-heading">${t('About me', 'نبذة عني')}</h2><div>
-          <h3>${t('Product Owner with a Computer Science background', 'مالك منتج بخلفية في علوم الحاسب')}</h3>
-          <p>${t('I turn business needs into product requirements and coordinate integrations, testing and launch preparation for digital insurance.', 'أحوّل احتياجات الأعمال إلى متطلبات للمنتج، وأنسّق تكامل الأنظمة والاختبارات والتحضير لإطلاق منتجات التأمين الرقمية.')}</p>
-          ${primaryLink(localized('/about', ar), t('More about me', 'المزيد عني'))}
+      <section class="wrap intro" id="intro" aria-labelledby="intro-heading" data-reveal>
+        <h2 id="intro-heading">${t('I manage digital products and projects with a background in computer science and experience in IT and AI.', 'أدير المنتجات والمشاريع الرقمية بخلفية في علوم الحاسب وخبرة في تقنية المعلومات والذكاء الاصطناعي.')}</h2>
+        <div class="intro-detail">
+          <p>${t('I currently lead a health insurance product at AMN, connecting business needs with technical delivery.', 'أتولى حاليًا مسؤولية منتج التأمين الطبي في «أمّن»، وأربط بين احتياجات الأعمال والتنفيذ التقني.')}</p>
+          <a class="action intro-action" href="${localized('/about', ar)}">
+            <span>${t('About Nawaf', 'عن نواف')}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M7 5h12v12"/></svg>
+          </a>
         </div>
       </section>
       <section class="wrap work-section" id="experience" aria-labelledby="experience-heading" data-reveal>
         <div class="section-head"><h2 id="experience-heading">${t('Professional experience', 'الخبرة المهنية')}</h2><a href="${localized('/experience', ar)}">${t('View experience', 'عرض الخبرة')}</a></div>
-        <div class="profile-feature"><h3>${t('Product Owner · National Insurance Brokers (AMN)', 'مالك منتج · الشركة الوطنية لوساطة التأمين (أمّن)')}</h3><p>${t('Since July 2026 · Product requirements, insurer integrations and launch preparation.', 'منذ يوليو 2026 · متطلبات المنتجات، والربط مع شركات التأمين، والتحضير للإطلاق.')}</p></div>
+        <div class="profile-feature"><h3>${t('Health Insurance Product Owner · National Insurance Brokers (AMN)', 'مالك منتج التأمين الطبي · الشركة الوطنية لوساطة التأمين (أمّن)')}</h3><p>${t('Since July 2026 · Product requirements, insurer integrations and launch preparation.', 'منذ يوليو 2026 · متطلبات المنتجات، والربط مع شركات التأمين، والتحضير للإطلاق.')}</p></div>
       </section>
       <section class="wrap work-section" id="selected-work" aria-labelledby="selected"><div class="section-head" data-reveal><h2 id="selected">${t('Selected projects', 'مشاريع مختارة')}</h2><a href="${localized('/work', ar)}">${t('View all projects', 'عرض جميع المشاريع')}</a></div>${projectList('h3', entries.filter(project => ['khatwa', 'wordloop'].includes(project.slug)))}</section>
       <section class="wrap work-section" id="qualifications" aria-labelledby="qualifications-heading" data-reveal>
@@ -117,10 +120,33 @@ const pages = {
       </section>`,
   },
   '/about': {
-    title: t('About', 'نبذة عني'),
-    description: t('Nawaf Alshehri is based in Riyadh and works across technology, product delivery, business analysis and integrations.', 'نواف الشهري، أعمل في الرياض على التقنية وتسليم المنتجات وتحليل الأعمال والتكاملات.'),
+    title: t('About Nawaf', 'عن نواف'),
+    description: t('Nawaf Alshehri’s experience across health insurance product ownership, AI and IT.', 'مسار نواف الشهري في إدارة منتج التأمين الطبي والذكاء الاصطناعي وتقنية المعلومات.'),
     body: `
-      <section class="wrap inside"><p class="kicker">${t('About / Nawaf Hassan Alshehri', 'نبذة / نواف حسن الشهري')}</p><h1>${t('From requirements to delivery', 'من المتطلبات إلى التسليم')}<span class="period">.</span></h1><p class="lede">${t('I work in product ownership, business analysis and project delivery, with experience evaluating partnerships and coordinating launch preparation.', 'أعمل في إدارة المنتجات وتحليل الأعمال وتسليم المشاريع، ولدي خبرة في تقييم الشراكات وتنسيق التحضير للإطلاق.')}</p></section>
+      <section class="wrap inside">
+        <h1>${t('About Nawaf', 'عن نواف')}<span class="period">.</span></h1>
+        <p class="lede">${t('I’m Nawaf Alshehri, a computer science graduate from King Khalid University. I manage digital products and projects and have experience in IT and AI.', 'أنا نواف الشهري، خريج علوم الحاسب من جامعة الملك خالد. أعمل في إدارة المنتجات والمشاريع الرقمية، ولدي خبرة في تقنية المعلومات والذكاء الاصطناعي.')}</p>
+      </section>
+      <section class="wrap profile-detail" aria-labelledby="career-heading">
+        <div class="section-head"><h2 id="career-heading">${t('Career path', 'المسار المهني')}</h2></div>
+        <ol class="career-list">
+          ${experience.map(({role, employer, current, overview}) => `<li class="career-row">
+            <div>
+              ${current ? `<p class="career-current">${t('Current', 'حاليًا')}</p>` : ''}
+              <h3>${t(...role)}</h3>
+              <p class="career-employer">${t(...employer)}</p>
+            </div>
+            <p>${t(...overview)}</p>
+          </li>`).join('')}
+        </ol>
+      </section>
+      <section class="wrap profile-detail" aria-labelledby="development-heading">
+        <div class="section-head"><h2 id="development-heading">${t('Professional development', 'التطوير المهني')}</h2></div>
+        <div class="career-row">
+          <div><h3 lang="en">Agile Scrum Master</h3><p class="career-employer">${t('Tuwaiq Academy', 'أكاديمية طويق')}</p></div>
+          <p>${t('The program deepened my interest in managing projects and products. I learned how teams use Scrum to prioritize work, organize it into short cycles, review progress and adapt their plans.', 'طوّرت اهتمامي بإدارة المشاريع والمنتجات من خلال البرنامج، وتعلّمت كيف تستخدم الفرق سكرم لترتيب الأولويات، وتنظيم العمل في دورات قصيرة، ومراجعة التقدّم وتكييف الخطة.')}</p>
+        </div>
+      </section>
       <section class="wrap profile-detail" aria-labelledby="skills-heading">
         <div class="section-head"><h2 id="skills-heading">${t('Skills & tools', 'المهارات والأدوات')}</h2></div>
         ${profileItems(skills)}
