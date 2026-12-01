@@ -241,7 +241,8 @@ export function layout(page, path) {
   <a href="#main" class="skip">${t('Skip to content','انتقل إلى المحتوى')}</a>
   <header class="masthead">
     <a class="brand" href="${localized('/',ar)}" aria-label="${t('NA. — Nawaf Alshehri home','الرئيسية — نواف الشهري')}">NA<span>.</span></a>
-    <div class="masthead-actions">${home ? '' : language}
+    <div class="masthead-actions">
+      <nav class="masthead-links" aria-label="${t('Main navigation','التنقل الرئيسي')}">${nav}</nav>${home ? '' : language}
       <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu" hidden>${t('Menu','القائمة')}</button>
     </div>
     <noscript><nav aria-label="${t('Main navigation','التنقل الرئيسي')}">${nav}</nav></noscript>
