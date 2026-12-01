@@ -63,10 +63,9 @@ const pages = {
     description: t('Nawaf Alshehri’s portfolio of technology, digital products and project delivery.', 'ملف نواف الشهري المهني في التقنية والمنتجات الرقمية وتسليم المشاريع.'),
     body: `
       <section class="hero" aria-labelledby="hero-title">
-        <picture class="hero-media">
-          <source media="(max-width: 730px), (max-aspect-ratio: 1/1)" srcset="/portrait-mobile.webp" width="941" height="1672">
-          <img src="/portrait-desktop.webp" alt="${t('Portrait of Nawaf Alshehri in Saudi attire', 'صورة نواف الشهري بالثوب والشماغ السعودي')}" width="1672" height="941" fetchpriority="high">
-        </picture>
+        <div class="hero-media">
+          <img src="/portrait-mobile.webp" alt="${t('Portrait of Nawaf Alshehri in Saudi attire', 'صورة نواف الشهري بالثوب والشماغ السعودي')}" width="941" height="1672" fetchpriority="high">
+        </div>
         <div class="hero-copy">
           <h1 id="hero-title">${t('Nawaf Alshehri', 'نواف الشهري')}<span class="period">.</span></h1>
         </div>
