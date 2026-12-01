@@ -1,5 +1,5 @@
 for (const asset of Object.values(responses)) {
-  if (asset[0] === 'image/webp' || asset[0] === 'font/woff2') {
+  if (asset[0] === 'image/webp' || asset[0] === 'font/woff2' || asset[0] === 'application/pdf') {
     asset[1] = Uint8Array.from(atob(asset[1]), character => character.charCodeAt(0));
   }
 }

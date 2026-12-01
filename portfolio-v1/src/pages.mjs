@@ -1,3 +1,4 @@
+import { aboutPage } from './about.mjs';
 import { arabicProjects, experience, learning, sections, skills } from './copy.mjs';
 
 const profile = 'https://github.com/Nf24-AI';
@@ -120,41 +121,8 @@ const pages = {
   },
   '/about': {
     title: t('About Nawaf', 'عن نواف'),
-    description: t('Nawaf Alshehri’s experience across health insurance product ownership, AI and IT.', 'مسار نواف الشهري في إدارة منتج التأمين الطبي والذكاء الاصطناعي وتقنية المعلومات.'),
-    body: `
-      <section class="wrap inside">
-        <h1>${t('About Nawaf', 'عن نواف')}<span class="period">.</span></h1>
-        <p class="lede">${t('I’m Nawaf Alshehri, a computer science graduate from King Khalid University. I manage digital products and projects and have experience in IT and AI.', 'أنا نواف الشهري، خريج علوم الحاسب من جامعة الملك خالد. أعمل في إدارة المنتجات والمشاريع الرقمية، ولدي خبرة في تقنية المعلومات والذكاء الاصطناعي.')}</p>
-      </section>
-      <section class="wrap profile-detail" aria-labelledby="career-heading">
-        <div class="section-head"><h2 id="career-heading">${t('Career path', 'المسار المهني')}</h2></div>
-        <ol class="career-list">
-          ${experience.map(({role, employer, current, overview}) => `<li class="career-row">
-            <div>
-              ${current ? `<p class="career-current">${t('Current', 'حاليًا')}</p>` : ''}
-              <h3>${t(...role)}</h3>
-              <p class="career-employer">${t(...employer)}</p>
-            </div>
-            <p>${t(...overview)}</p>
-          </li>`).join('')}
-        </ol>
-      </section>
-      <section class="wrap profile-detail" aria-labelledby="development-heading">
-        <div class="section-head"><h2 id="development-heading">${t('Professional development', 'التطوير المهني')}</h2></div>
-        <div class="career-row">
-          <div><h3 lang="en">Agile Scrum Master</h3><p class="career-employer">${t('Tuwaiq Academy', 'أكاديمية طويق')}</p></div>
-          <p>${t('The program deepened my interest in managing projects and products. I learned how teams use Scrum to prioritize work, organize it into short cycles, review progress and adapt their plans.', 'طوّرت اهتمامي بإدارة المشاريع والمنتجات من خلال البرنامج، وتعلّمت كيف تستخدم الفرق سكرم لترتيب الأولويات، وتنظيم العمل في دورات قصيرة، ومراجعة التقدّم وتكييف الخطة.')}</p>
-        </div>
-      </section>
-      <section class="wrap profile-detail" aria-labelledby="skills-heading">
-        <div class="section-head"><h2 id="skills-heading">${t('Skills & tools', 'المهارات والأدوات')}</h2></div>
-        ${profileItems(skills)}
-      </section>
-      <section class="wrap profile-detail" aria-labelledby="languages-heading">
-        <div class="section-head"><h2 id="languages-heading">${t('Languages', 'اللغات')}</h2></div>
-        <p>${t('Arabic · Native', 'العربية · اللغة الأم')}</p>
-        <p>${t('English · Intermediate (technical)', 'الإنجليزية · متوسط في السياقات التقنية')}</p>
-      </section>`,
+    description: t('Meet Nawaf Alshahri and explore his journey through computer science, IT, AI, and the work of connecting business and technology.', 'تعرّف على نواف الشهري ورحلته في علوم الحاسب وتقنية المعلومات والذكاء الاصطناعي وإدارة المنتجات والمشاريع.'),
+    body: aboutPage(t, path => localized(path, ar), profile),
   },
   '/work': {
     title: t('Selected work', 'أعمال مختارة'),
@@ -282,6 +250,10 @@ export function layout(page, path) {
   const ar = path === '/ar' || path.startsWith('/ar/');
   const t = (en, arabic) => ar ? arabic : en;
   const basePath = (ar ? path.slice(3) : path) || '/';
+  const about = basePath === '/about';
+  const canonicalOrigin = process.env.PORTFOLIO_CANONICAL_ORIGIN || 'https://personal-portfolio-staging.nf24-wordloop.workers.dev';
+  const aboutEn = new URL('/about', canonicalOrigin).href;
+  const aboutAr = new URL('/ar/about', canonicalOrigin).href;
   const home = basePath === '/';
   const language = languageLink(pages[path] ? basePath : '/', ar);
   const navLink = ([href, english, arabic]) => {
@@ -305,7 +277,16 @@ export function layout(page, path) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   ${home ? `<script>${welcomeInit}</script>` : ''}
   ${ar ? '<link rel="preload" href="/fonts/plex-arabic-500.woff2" as="font" type="font/woff2" crossorigin>' : ''}
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/site.css">${about ? `
+  <link rel="stylesheet" href="/about.css">
+  <link rel="canonical" href="${ar ? aboutAr : aboutEn}">
+  <link rel="alternate" hreflang="en" href="${aboutEn}">
+  <link rel="alternate" hreflang="ar" href="${aboutAr}">
+  <meta property="og:url" content="${ar ? aboutAr : aboutEn}">
+  <meta property="og:image" content="${new URL('/about-portrait-720.webp', canonicalOrigin).href}">
+  <meta property="og:image:alt" content="${t('Portrait of Nawaf Alshahri', 'صورة شخصية لنواف الشهري')}">
+  <meta property="og:locale" content="${t('en_US', 'ar_SA')}">
+  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Nawaf Alshahri',alternateName:'نواف الشهري',url:aboutEn,image:new URL('/about-portrait-720.webp', canonicalOrigin).href,alumniOf:{'@type':'CollegeOrUniversity',name:'King Khalid University'},sameAs:[profile]}).replaceAll('<', '\\u003c')}</script>` : ''}
   <script src="/site.js" defer></script>
 </head>
 <body${home ? ' class="portrait-home"' : ''}>
@@ -329,7 +310,7 @@ export function layout(page, path) {
     </div>
   </dialog>
   <main id="main" tabindex="-1">${page.body}</main>
-  <footer class="footer" data-reveal><div class="footer-cta"><p>${t('Have something in mind?','عندك فكرة؟')}</p><a href="${localized('/contact',ar)}">${t('Let’s talk','خلّنا نتواصل')}</a></div><div><p>${t('Nawaf Alshehri · Riyadh','نواف الشهري · الرياض')}</p><a href="${profile}">GitHub</a></div></footer>
+  <footer class="footer" data-reveal>${about ? '' : `<div class="footer-cta"><p>${t('Have something in mind?','عندك فكرة؟')}</p><a href="${localized('/contact',ar)}">${t('Let’s talk','خلّنا نتواصل')}</a></div>`}<div><p>${t('Nawaf Alshehri · Riyadh','نواف الشهري · الرياض')}</p><a href="${profile}">GitHub</a></div></footer>
 </body>
 </html>`;
 }

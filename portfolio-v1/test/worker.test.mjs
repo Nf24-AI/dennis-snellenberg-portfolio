@@ -163,3 +163,19 @@ test('opening pairs the location with an animated language globe', async () => {
     assert.doesNotMatch(details, /hero-work-link|Technology|التقنية/);
   }
 });
+
+test('About pages maintain the approved eight-section order in both languages', async () => {
+  const sections = ['introduction', 'identity', 'journey', 'capabilities', 'mindset', 'interests', 'vision', 'connect'];
+  for (const path of ['/about', '/ar/about']) {
+    const page = await fetch(path).text();
+    assert.deepEqual([...page.matchAll(/<section id="about-([^"]+)"/g)].map(match => match[1]), sections);
+    assert.equal((page.match(/<details>/g) || []).length, 4);
+    assert.match(page, /hreflang="en" href="https:/);
+    assert.match(page, /hreflang="ar" href="https:/);
+    assert.match(page, /href="\/nawaf-resume\.pdf"/);
+  }
+  const resume = fetch('/nawaf-resume.pdf');
+  assert.equal(resume.status, 200);
+  assert.equal(resume.headers.get('content-type'), 'application/pdf');
+  assert.equal(new TextDecoder().decode((await resume.bytes()).subarray(0, 5)), '%PDF-');
+});
