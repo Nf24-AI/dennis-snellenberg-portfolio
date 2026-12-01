@@ -76,8 +76,7 @@ const pages = {
           </div>
         </div>
         <div class="hero-details">
-          <div><p>${t('Technology, Product &amp; Delivery', 'التقنية والمنتجات وتسليم المشاريع')}</p><span>${t('Riyadh, Saudi Arabia', 'الرياض، السعودية')}</span></div>
-          <a class="hero-work-link" href="#selected-work" aria-label="${t('Explore my work', 'استعرض أعمالي')}"><span aria-hidden="true">↓</span></a>
+          <p class="hero-location">${t('Riyadh, Saudi Arabia', 'الرياض، السعودية')}</p>
           ${languageLink('/', ar, false)}
         </div>
       </section>
@@ -176,7 +175,8 @@ function languageLink(path, ar, showLabel = true) {
   return `<a class="language-link" href="${localized(path, !ar)}" hreflang="${ar ? 'en' : 'ar'}"
     aria-label="${ar ? 'عرض الموقع باللغة الإنجليزية' : 'View site in Arabic'}">
     <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
-      <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/>
+      <circle cx="12" cy="12" r="9"/>
+      <ellipse class="globe-meridian" cx="12" cy="12" rx="4" ry="9" vector-effect="non-scaling-stroke"/>
       <path d="M3 12h18M5 7.5h14M5 16.5h14"/>
     </svg>${showLabel ? `<span lang="${ar ? 'en' : 'ar'}">${ar ? 'EN' : 'عربي'}</span>` : ''}</a>`;
 }
