@@ -180,7 +180,8 @@ export const missing = {
 export const welcomeInit = `(() => {
   const navigation = performance.getEntriesByType('navigation')[0];
   const fromThisSite = document.referrer.startsWith(location.origin + '/');
-  if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+  if (location.hash || navigation?.type === 'back_forward' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
       (fromThisSite && navigation?.type !== 'reload')) return;
 
   const root = document.documentElement;
@@ -257,7 +258,7 @@ export function layout(page, path) {
     </div>
   </dialog>
   <main id="main" tabindex="-1">${page.body}</main>
-  <footer class="footer"><div class="footer-cta"><p>${t('Have something in mind?','عندك فكرة؟')}</p><a href="${localized('/contact',ar)}">${t('Let’s talk','خلّنا نتواصل')}</a></div><div><p>${t('Nawaf Alshehri · Riyadh','نواف الشهري · الرياض')}</p><a href="${profile}">GitHub</a></div></footer>
+  <footer class="footer" data-reveal><div class="footer-cta"><p>${t('Have something in mind?','عندك فكرة؟')}</p><a href="${localized('/contact',ar)}">${t('Let’s talk','خلّنا نتواصل')}</a></div><div><p>${t('Nawaf Alshehri · Riyadh','نواف الشهري · الرياض')}</p><a href="${profile}">GitHub</a></div></footer>
 </body>
 </html>`;
 }

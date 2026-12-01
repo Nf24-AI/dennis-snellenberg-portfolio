@@ -1,6 +1,6 @@
 const canAnimatePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
-for (const link of document.querySelectorAll('.action')) {
+for (const link of document.querySelectorAll('.action, .footer-cta > a')) {
   link.addEventListener('pointermove', event => {
     if (!canAnimatePointer.matches || event.pointerType !== 'mouse') return;
     const bounds = link.getBoundingClientRect();
@@ -122,13 +122,42 @@ menu.addEventListener('click', event => {
 });
 window.addEventListener('pagehide', resetMenu);
 
-window.addEventListener('pagereveal', event => {
-  const transition = event.viewTransition;
-  if (!transition || reduceMotion.matches) return;
-  root.classList.add('route-has-label');
-  const reset = () => root.classList.remove('route-has-label');
-  transition.finished.then(reset, reset);
-});
+const routeCurtain = document.querySelector('.route-curtain');
+const navigation = performance.getEntriesByType('navigation')[0];
+const isSiteNavigation = navigation?.type === 'back_forward' ||
+  (navigation?.type === 'navigate' && document.referrer.startsWith(location.origin + '/'));
+
+function showFallbackCurtain() {
+  if (reduceMotion.matches) return;
+  routeCurtain.classList.add('is-revealing');
+}
+
+function resetFallbackCurtain() {
+  routeCurtain.classList.remove('is-revealing');
+}
+
+routeCurtain.addEventListener('animationend', resetFallbackCurtain);
+reduceMotion.addEventListener('change', resetFallbackCurtain);
+window.addEventListener('pagehide', resetFallbackCurtain);
+
+if ('PageRevealEvent' in window && 'CSSViewTransitionRule' in window) {
+  window.addEventListener('pagereveal', event => {
+    if (reduceMotion.matches) return;
+    const transition = event.viewTransition;
+    if (!transition) {
+      if (isSiteNavigation) showFallbackCurtain();
+      return;
+    }
+    root.classList.add('route-has-label');
+    const reset = () => root.classList.remove('route-has-label');
+    transition.finished.then(reset, reset);
+  });
+} else {
+  if (isSiteNavigation) showFallbackCurtain();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) showFallbackCurtain();
+  });
+}
 
 const projectLinks = document.querySelectorAll('.project-link');
 if (projectLinks.length) {
@@ -138,23 +167,38 @@ if (projectLinks.length) {
   preview.hidden = true;
   document.body.append(preview);
 
+  let activeLink;
+
   function hidePreview() {
     preview.hidden = true;
+    preview.classList.remove('is-leaving');
+    activeLink = null;
   }
+
+  function fadePreview() {
+    if (preview.hidden || !canAnimatePointer.matches) return;
+    preview.classList.add('is-leaving');
+  }
+
+  preview.addEventListener('animationend', event => {
+    if (event.animationName === 'preview-out') hidePreview();
+  });
 
   for (const link of projectLinks) {
     link.addEventListener('pointermove', event => {
       if (!canAnimatePointer.matches || event.pointerType !== 'mouse') return;
-      if (preview.hidden) {
+      if (activeLink !== link) {
         preview.replaceChildren(link.querySelector('.project-art').cloneNode(true));
+        activeLink = link;
         preview.hidden = false;
       }
+      preview.classList.remove('is-leaving');
       const gutter = 12;
       const x = Math.max(gutter, Math.min(event.clientX + 18, innerWidth - preview.offsetWidth - gutter));
       const y = Math.max(gutter, Math.min(event.clientY + 18, innerHeight - preview.offsetHeight - gutter));
       preview.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     });
-    link.addEventListener('pointerleave', hidePreview);
+    link.addEventListener('pointerleave', fadePreview);
     link.addEventListener('click', hidePreview);
   }
 

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import worker from '../dist/worker.mjs';
 
@@ -69,6 +70,29 @@ test('welcome intro is home-only and hidden until progressively enabled', async 
   assert.match(home, /lang="ar" dir="rtl">أهلًا/);
   assert.doesNotMatch(home, /Skip intro/);
   assert.doesNotMatch(await fetch('/about').text(), /class="welcome-screen"/);
+});
+
+test('welcome plays on a fresh visit but not when navigating browser history', async () => {
+  for (const path of ['/', '/ar']) {
+    const home = await fetch(path).text();
+    const script = home.match(/<script>([\s\S]*?)<\/script>/)[1];
+    for (const [type, referrer, expected] of [
+      ['navigate', '', true],
+      ['navigate', 'https://example.test/about', false],
+      ['reload', 'https://example.test/about', true],
+      ['back_forward', '', false],
+    ]) {
+      let shown = false;
+      runInNewContext(script, {
+        performance: { getEntriesByType: () => [{ type }] },
+        document: { referrer, documentElement: { setAttribute: () => { shown = true; } } },
+        location: { hash: '', origin: 'https://example.test' },
+        matchMedia: () => ({ matches: false }),
+        setTimeout: () => {},
+      });
+      assert.equal(shown, expected, path + ' ' + type);
+    }
+  }
 });
 
 test('home serves dedicated portrait artwork for compact and wide layouts', async () => {
