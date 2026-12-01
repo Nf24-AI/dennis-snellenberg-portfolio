@@ -106,10 +106,29 @@ function closeMenu() {
 
 menuToggle.hidden = false;
 if ('IntersectionObserver' in window) {
+  const masthead = document.querySelector('.masthead');
   const watchHeader = new IntersectionObserver(([header]) => {
-    menuToggle.classList.toggle('is-floating', !header.isIntersecting);
+    if (!header.isIntersecting) {
+      menuToggle.classList.remove('is-docking', 'is-docked');
+      menuToggle.classList.add('is-floating');
+    } else if (menuToggle.classList.contains('is-floating')) {
+      if (reduceMotion.matches) finishDocking();
+      else menuToggle.classList.add('is-docking');
+    }
   });
-  watchHeader.observe(document.querySelector('.masthead'));
+
+  function finishDocking() {
+    menuToggle.classList.remove('is-floating', 'is-docking');
+    menuToggle.classList.add('is-docked');
+  }
+
+  menuToggle.addEventListener('animationend', event => {
+    if (event.animationName === 'float-out' && menuToggle.classList.contains('is-docking')) finishDocking();
+  });
+  reduceMotion.addEventListener('change', () => {
+    if (menuToggle.classList.contains('is-docking')) finishDocking();
+  });
+  watchHeader.observe(masthead);
 }
 menuToggle.addEventListener('click', () => { menu.showModal(); });
 menu.querySelector('.menu-close').addEventListener('click', closeMenu);
@@ -123,9 +142,98 @@ menu.addEventListener('click', event => {
 window.addEventListener('pagehide', resetMenu);
 
 const routeCurtain = document.querySelector('.route-curtain');
-const navigation = performance.getEntriesByType('navigation')[0];
-const isSiteNavigation = navigation?.type === 'back_forward' ||
-  (navigation?.type === 'navigate' && document.referrer.startsWith(location.origin + '/'));
+const pageNavigation = performance.getEntriesByType('navigation')[0];
+const isSiteNavigation = pageNavigation?.type === 'back_forward' ||
+  (pageNavigation?.type === 'navigate' && document.referrer.startsWith(location.origin + '/'));
+
+const readingSections = [...document.querySelectorAll('main > section, main > .project-detail, body > footer')];
+const readingKey = 'portfolio-language-position';
+
+function sectionTop(section) {
+  let top = 0;
+  for (let element = section; element; element = element.offsetParent) top += element.offsetTop;
+  return top;
+}
+
+for (const link of document.querySelectorAll('.language-link')) {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const marker = Math.min(100, innerHeight * .22);
+    const anchor = scrollY + marker;
+    const index = readingSections.findIndex(section => sectionTop(section) + section.offsetHeight > anchor);
+    const section = readingSections[index];
+    const offset = section ? anchor - sectionTop(section) : 0;
+    const progress = section?.offsetHeight ? offset / section.offsetHeight : 0;
+    try {
+      sessionStorage.setItem(readingKey, JSON.stringify({
+        path: new URL(link.href).pathname, index, offset, progress, top: scrollY < marker,
+      }));
+    } catch {
+      // Language links still work if session storage is unavailable.
+    }
+  });
+}
+
+function restoreReadingPosition() {
+  try {
+    const pending = sessionStorage.getItem(readingKey);
+    if (!pending) return false;
+    sessionStorage.removeItem(readingKey);
+    const {path, index, offset, progress, top} = JSON.parse(pending);
+    if (pageNavigation?.type !== 'navigate' || path !== location.pathname || !document.referrer.startsWith(location.origin + '/')) return false;
+    const section = readingSections[index];
+    if (!top && section) {
+      const marker = Math.min(100, innerHeight * .22);
+      const localOffset = offset <= marker ? offset : section.offsetHeight * progress;
+      window.scrollTo({top: sectionTop(section) + localOffset - marker, behavior: 'instant'});
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const switchedLanguage = restoreReadingPosition();
+
+function projectArtwork(from, to) {
+  if (!from || !to) return null;
+  const projectPath = /^\/(ar\/)?work\/([^/]+)\/?$/;
+  const source = new URL(from).pathname;
+  const target = new URL(to).pathname;
+  const sourceProject = projectPath.exec(source);
+  const targetProject = projectPath.exec(target);
+  if (Boolean(sourceProject) === Boolean(targetProject)) return null;
+  const [, language = '', slug] = sourceProject || targetProject;
+  const listing = (sourceProject ? target : source).replace(/\/$/, '') || '/';
+  const home = language ? '/' + language.slice(0, -1) : '/';
+  if (listing !== home && listing !== '/' + language + 'work') return null;
+  return document.querySelector('[data-project-art="' + CSS.escape(slug) + '"]');
+}
+
+function applyRouteMotion(transition, activation, languageSwitch = false) {
+  const art = projectArtwork(activation?.from?.url, activation?.entry?.url);
+  if (art) {
+    art.classList.add('shares-project-art');
+    root.classList.add('route-project');
+  } else if (languageSwitch) {
+    root.classList.add('route-language');
+  } else {
+    root.classList.add('route-has-label');
+  }
+  const reset = () => {
+    art?.classList.remove('shares-project-art');
+    root.classList.remove('route-project', 'route-language', 'route-has-label');
+  };
+  transition.finished.then(reset, reset);
+}
+
+function revealLanguage() {
+  if (!reduceMotion.matches) root.classList.add('language-reveal');
+}
+
+document.querySelector('main').addEventListener('animationend', event => {
+  if (event.animationName === 'language-in') root.classList.remove('language-reveal');
+});
 
 function showFallbackCurtain() {
   if (reduceMotion.matches) return;
@@ -141,19 +249,22 @@ reduceMotion.addEventListener('change', resetFallbackCurtain);
 window.addEventListener('pagehide', resetFallbackCurtain);
 
 if ('PageRevealEvent' in window && 'CSSViewTransitionRule' in window) {
+  window.addEventListener('pageswap', event => {
+    if (event.viewTransition && !reduceMotion.matches) applyRouteMotion(event.viewTransition, event.activation);
+  });
   window.addEventListener('pagereveal', event => {
     if (reduceMotion.matches) return;
     const transition = event.viewTransition;
     if (!transition) {
-      if (isSiteNavigation) showFallbackCurtain();
+      if (switchedLanguage) revealLanguage();
+      else if (isSiteNavigation) showFallbackCurtain();
       return;
     }
-    root.classList.add('route-has-label');
-    const reset = () => root.classList.remove('route-has-label');
-    transition.finished.then(reset, reset);
+    applyRouteMotion(transition, window.navigation?.activation, switchedLanguage);
   });
 } else {
-  if (isSiteNavigation) showFallbackCurtain();
+  if (switchedLanguage) revealLanguage();
+  else if (isSiteNavigation) showFallbackCurtain();
   window.addEventListener('pageshow', event => {
     if (event.persisted) showFallbackCurtain();
   });
@@ -214,4 +325,18 @@ if (hero) {
   const syncMotion = () => hero.classList.toggle('motion-ready', canMoveName.matches);
   canMoveName.addEventListener('change', syncMotion);
   syncMotion();
+
+  let frame = 0;
+  function updateParallax() {
+    frame = 0;
+    const offset = canMoveName.matches ? Math.max(0, -hero.getBoundingClientRect().top) : 0;
+    hero.style.setProperty('--portrait-drift', Math.min(52, offset * .10) + 'px');
+    hero.style.setProperty('--name-drift', -Math.min(38, offset * .065) + 'px');
+  }
+  function scheduleParallax() {
+    if (!frame) frame = requestAnimationFrame(updateParallax);
+  }
+  window.addEventListener('scroll', scheduleParallax, { passive: true });
+  canMoveName.addEventListener('change', scheduleParallax);
+  scheduleParallax();
 }

@@ -51,7 +51,7 @@ const entries = projects.map(project => ar ? { ...project, ...arabicProjects[pro
 function projectList(heading = 'h3') {
   return '<div class="projects">' + entries.map(p => `
     <article class="project" data-reveal><a href="${localized('/work/' + p.slug, ar)}" class="project-link">
-      <div class="project-art ${p.slug}" aria-hidden="true">${p.visual}</div>
+      <div class="project-art ${p.slug}" data-project-art="${p.slug}" aria-hidden="true">${p.visual}</div>
       <div class="project-caption"><div><${heading}>${p.name}</${heading}><p>${p.category}</p></div></div>
       <p class="project-description">${p.summary}</p>
     </a></article>`).join('') + '</div>';
@@ -125,7 +125,7 @@ for (const p of entries) {
     title: p.name,
     description: p.summary,
     body: `<section class="wrap inside"><a class="kicker" href="${localized('/work', ar)}">${t('Selected work', 'أعمال مختارة')}</a><h1>${p.name}<span class="period">.</span></h1><p class="lede">${p.summary}</p></section>
-      <div class="wrap project-detail"><div class="project-art ${p.slug}" aria-hidden="true">${p.visual}</div></div>
+      <div class="wrap project-detail"><div class="project-art ${p.slug}" data-project-art="${p.slug}" aria-hidden="true">${p.visual}</div></div>
       <section class="wrap facts" aria-label="${t('Project overview', 'نظرة على المشروع')}">
         <div><h2>${t('The problem', 'المشكلة')}</h2><p>${p.problem}</p></div>
         <div><h2>${t('The approach', 'النهج')}</h2><p>${p.approach}</p></div>

@@ -603,3 +603,26 @@ html:has(.portrait-home)::-webkit-scrollbar { display: none; }
   .footer::before { transform-origin: bottom; }
   @keyframes footer-edge-in { from { scale: 1 .12; } }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-media { translate: 0 var(--portrait-drift, 0px); }
+  .hero.motion-ready .hero-marquee { translate: 0 var(--name-drift, 0px); }
+  .scroll-ready .intro > div { opacity: .35; translate: 0 .9rem; transition: opacity .62s var(--ease), translate .62s var(--ease); }
+  .scroll-ready .intro:is(.is-visible,:focus-within) > div { opacity: 1; translate: 0 0; }
+
+  .menu-toggle.is-floating.is-docking { animation: float-out .2s var(--ease) both; }
+  .menu-toggle.is-docked:not(.is-floating),
+  .masthead:has(.menu-toggle.is-docking) .masthead-links { animation: header-return .26s var(--ease) both; }
+  @keyframes float-out { to { opacity: 0; scale: .82; } }
+  @keyframes header-return { from { opacity: 0; translate: 0 -.3rem; } }
+
+  .shares-project-art { view-transition-name: project-art; }
+  ::view-transition-group(project-art) { z-index: 1; animation-duration: .68s; animation-timing-function: var(--ease); }
+  ::view-transition-old(project-art), ::view-transition-new(project-art) { animation-duration: .68s; }
+  :is(.route-project,.route-language) .route-curtain { view-transition-name: none; }
+  :is(.route-project,.route-language)::view-transition-old(root) { animation: project-fade-out .45s ease both; }
+  :is(.route-project,.route-language)::view-transition-new(root) { animation: language-in .45s ease both; }
+  @keyframes project-fade-out { to { opacity: 0; } }
+  .language-reveal main { animation: language-in .36s var(--ease) both; }
+  @keyframes language-in { from { opacity: .5; } }
+}
