@@ -242,10 +242,14 @@ noscript nav { flex-wrap: wrap; }
   align-items: end;
   grid-template-rows: 1fr auto;
   row-gap: .35rem;
-  background: #606266;
+  background: radial-gradient(ellipse at 62% 38%, #49494b, #333436 74%);
 }
-.hero-media { inset: -4% 0 0; }
-.hero-media img { object-position: 75% 16%; }
+.hero-media {
+  inset: -16% 0 0 auto;
+  width: min(66%, 75svh);
+  mask-image: linear-gradient(to right, transparent, #000 24%);
+}
+.hero-media img { object-position: 50% 40%; }
 .hero::after {
   background:
     linear-gradient(0deg, #101217 0%, #101217d9 16%, #10121770 30%, transparent 62%),
@@ -304,7 +308,7 @@ noscript nav { flex-wrap: wrap; }
 @media (max-width: 730px), (max-aspect-ratio: 1/1) {
   .portrait-home .masthead { background: linear-gradient(#141517a0, transparent); }
   .hero { padding-bottom: clamp(1.45rem, 5svh, 3.5rem); }
-  .hero-media { inset: -22% 0 0; }
+  .hero-media { inset: -22% 0 0; width: auto; mask-image: none; }
   .hero-media img { object-position: 50% 43%; }
   .hero::after {
     background:
