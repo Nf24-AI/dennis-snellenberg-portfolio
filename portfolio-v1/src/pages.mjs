@@ -105,7 +105,6 @@ const pages = {
           <p>${t('I currently lead a health insurance product at AMN, connecting business needs with technical delivery.', 'أتولى حاليًا مسؤولية منتج التأمين الطبي في «أمّن»، وأربط بين احتياجات الأعمال والتنفيذ التقني.')}</p>
           <a class="action intro-action" href="${localized('/about', ar)}">
             <span>${t('About Nawaf', 'عن نواف')}</span>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M7 5h12v12"/></svg>
           </a>
         </div>
       </section>
