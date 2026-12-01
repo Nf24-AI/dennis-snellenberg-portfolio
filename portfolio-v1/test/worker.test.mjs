@@ -71,10 +71,11 @@ test('welcome intro is home-only and hidden until progressively enabled', async 
   assert.doesNotMatch(await fetch('/about').text(), /class="welcome-screen"/);
 });
 
-test('home shares the approved portrait cutout across viewports and serves valid WebP', async () => {
+test('home serves dedicated portrait artwork for compact and wide layouts', async () => {
   const document = await fetch('/').text();
   assert.match(document, /<body class="portrait-home">/);
-  assert.match(document, /<img[^>]+portrait-cutout\.webp/);
+  assert.match(document, /<source media="\(min-width: 1024px\) and \(min-aspect-ratio: 6\/5\)" srcset="\/portrait-cutout\.webp">/);
+  assert.match(document, /<img[^>]+portrait-mobile\.webp/);
   assert.doesNotMatch(document, /portrait-desktop\.webp/);
   for (const size of ['mobile', 'desktop', 'cutout']) {
     const response = fetch('/portrait-' + size + '.webp');
