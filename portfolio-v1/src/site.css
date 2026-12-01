@@ -457,3 +457,10 @@ html[data-welcome] main :is(.hero-copy, .hero-media img) {
 .menu-toggle.is-floating:hover { background: var(--accent); }
 
 :root[lang="ar"] { font-family: "IBM Plex Sans Arabic", Arial, sans-serif; }
+
+.intro h3, .profile-feature h3 { margin: 0 0 .55rem; font-size: clamp(1.1rem, 2.2vw, 1.6rem); line-height: 1.35; }
+.profile-feature { max-width: 48rem; }
+.profile-feature p { margin: 0; color: var(--muted); line-height: 1.65; }
+.profile-feature + .profile-feature { margin-block-start: 1.2rem; padding-block-start: 1.2rem; border-block-start: 1px solid var(--line); }
+.profile-detail { padding-block: 2rem 3.5rem; }
+#courses { scroll-margin-block-start: 1rem; }

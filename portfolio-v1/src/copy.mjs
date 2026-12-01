@@ -1,9 +1,8 @@
 export const sections = [
-  ['/', 'Home', 'الرئيسية'],
-  ['/work', 'Work', 'أعمالي'],
-  ['/experience', 'Experience', 'خبراتي'],
-  ['/education', 'Education & certificates', 'مؤهلاتي وشهاداتي'],
-  ['/courses', 'Courses', 'دوراتي'],
+  ['/about', 'About', 'نبذة عني'],
+  ['/experience', 'Experience', 'الخبرة'],
+  ['/work', 'Projects', 'المشاريع'],
+  ['/education', 'Qualifications', 'المؤهلات'],
   ['/contact', 'Contact', 'التواصل'],
 ];
 
@@ -34,8 +33,8 @@ export const profilePages = {
     ],
   },
   '/education': {
-    title: ['Education & certificates', 'المؤهلات والشهادات'],
-    description: ['Academic background and professional learning.', 'الخلفية الأكاديمية والتعلّم المهني.'],
+    title: ['Qualifications', 'المؤهلات'],
+    description: ['Education, certificates of completion and professional learning.', 'التعليم وشهادات الإتمام والتعلّم المهني.'],
     items: [
       ['Computer Science', 'علوم الحاسب', 'Bachelor’s degree in Computer Science.', 'درجة البكالوريوس في علوم الحاسب.'],
     ],
