@@ -214,10 +214,12 @@ export function layout(page, path) {
   const basePath = (ar ? path.slice(3) : path) || '/';
   const home = basePath === '/';
   const language = languageLink(pages[path] ? basePath : '/', ar);
-  const nav = sections.map(([href, english, arabic]) => {
+  const navLink = ([href, english, arabic]) => {
     const active = basePath === href || (href !== '/' && basePath.startsWith(href + '/'));
     return `<a href="${localized(href, ar)}"${active ? ' aria-current="page"' : ''}>${t(english, arabic)}</a>`;
-  }).join('');
+  };
+  const nav = sections.map(navLink).join('');
+  const menuNav = navLink(['/', 'Home', 'الرئيسية']) + nav;
   return `<!doctype html>
 <html lang="${t('en','ar')}" dir="${t('ltr','rtl')}">
 <head>
@@ -252,7 +254,7 @@ export function layout(page, path) {
     <div class="menu-panel">
       <div class="menu-heading"><h2 id="menu-heading">${t('Portfolio','الملف المهني')}</h2>
         <button class="menu-close" type="button" aria-label="${t('Close menu','إغلاق القائمة')}" autofocus><span aria-hidden="true">×</span></button></div>
-      <nav aria-label="${t('Main navigation','التنقل الرئيسي')}">${nav}</nav>
+      <nav aria-label="${t('Main navigation','التنقل الرئيسي')}">${menuNav}</nav>
       <div class="menu-footer"><p>${t('Riyadh, Saudi Arabia','الرياض، السعودية')}</p>${language}</div>
     </div>
   </dialog>
