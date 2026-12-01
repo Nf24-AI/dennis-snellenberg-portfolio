@@ -283,10 +283,8 @@ export function layout(page, path) {
   <link rel="alternate" hreflang="en" href="${aboutEn}">
   <link rel="alternate" hreflang="ar" href="${aboutAr}">
   <meta property="og:url" content="${ar ? aboutAr : aboutEn}">
-  <meta property="og:image" content="${new URL('/about-portrait-720.webp', canonicalOrigin).href}">
-  <meta property="og:image:alt" content="${t('Portrait of Nawaf Alshahri', 'صورة شخصية لنواف الشهري')}">
   <meta property="og:locale" content="${t('en_US', 'ar_SA')}">
-  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Nawaf Alshahri',alternateName:'نواف الشهري',url:aboutEn,image:new URL('/about-portrait-720.webp', canonicalOrigin).href,alumniOf:{'@type':'CollegeOrUniversity',name:'King Khalid University'},sameAs:[profile]}).replaceAll('<', '\\u003c')}</script>` : ''}
+  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Nawaf Alshahri',alternateName:'نواف الشهري',url:aboutEn,alumniOf:{'@type':'CollegeOrUniversity',name:'King Khalid University'},sameAs:[profile]}).replaceAll('<', '\\u003c')}</script>` : ''}
   <script src="/site.js" defer></script>
 </head>
 <body${home ? ' class="portrait-home"' : ''}>

@@ -4,7 +4,7 @@
   --about-heading: clamp(2.2rem, 4.7vw, 5.4rem);
 }
 .about-section { padding-block: var(--about-spacing); }
-.about-section > *, .about-intro > *, .about-timeline > li > * { min-inline-size: 0; }
+.about-section > *, .about-timeline > li > * { min-inline-size: 0; }
 .about-section :is(p,li) { line-height: 1.62; }
 .about-section h1, .about-section h2 {
   font-weight: 500;
@@ -22,20 +22,10 @@
 .about-section figure { margin: 0; }
 .about-section img { display: block; inline-size: 100%; block-size: auto; }
 
-.about-intro { display: grid; gap: clamp(1.7rem, 5vw, 5rem); }
 .about-name { font-size: clamp(1.05rem, 1.5vw, 1.45rem); margin-block-end: 1rem; }
-.about-intro h1 { font-size: clamp(2.55rem, 5.6vw, 6.5rem); max-inline-size: 15ch; }
-[dir="rtl"] .about-intro h1 { max-inline-size: 12em; }
+.about-intro h1 { font-size: clamp(2.55rem, 5.6vw, 6.5rem); max-inline-size: 24ch; }
+[dir="rtl"] .about-intro h1 { max-inline-size: 18em; }
 .about-lede { font-size: var(--about-copy); color: var(--muted); max-inline-size: 53ch; margin-block-start: clamp(1.2rem, 3vw, 2.4rem); }
-.about-portrait {
-  align-self: end;
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 5 / 6;
-  background: var(--dark);
-}
-.about-portrait img { block-size: 100%; object-fit: cover; object-position: 50% 54%; }
-
 .about-identity { border-block-start: 1px solid var(--line); }
 .about-identity-grid { display: grid; gap: 1rem 2.5rem; }
 .about-identity-grid li { padding-block: 1.15rem; border-block-start: 1px solid var(--line); }
@@ -132,9 +122,6 @@
   .about-side-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
 }
 @media (min-width: 900px) {
-  .about-intro { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(.7rem, 1.25vw, 1.55rem); }
-  .about-intro-copy { grid-column: 1 / span 7; align-self: center; }
-  .about-portrait { grid-column: 9 / -1; }
   .about-timeline > li { grid-template-columns: minmax(0, .85fr) minmax(0, 1.55fr); gap: 3rem; }
   .about-capability-list li { grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; }
   .about-capability-list p { grid-column: 3; }
@@ -147,8 +134,7 @@
   .about-identity-grid li:hover h3, .about-capability-list li:hover h3 { color: var(--accent); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .about-intro-copy, .about-portrait { animation: about-arrive .55s var(--ease) both; }
-  .about-portrait { animation-delay: .08s; }
+  .about-intro-copy { animation: about-arrive .55s var(--ease) both; }
   .about-section .about-heading[data-reveal], .about-process li[data-reveal] { transition: translate .45s var(--ease); }
   .about-station-content details[open] .about-station-details { animation: about-arrive .24s var(--ease) both; }
   @keyframes about-arrive { from { opacity: .72; transform: translateY(.65rem); } }

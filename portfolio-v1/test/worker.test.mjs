@@ -169,11 +169,14 @@ test('About pages maintain the approved eight-section order in both languages', 
   for (const path of ['/about', '/ar/about']) {
     const page = await fetch(path).text();
     assert.deepEqual([...page.matchAll(/<section id="about-([^"]+)"/g)].map(match => match[1]), sections);
+    assert.doesNotMatch(page, /about-portrait|og:image/);
     assert.equal((page.match(/<details>/g) || []).length, 4);
     assert.match(page, /hreflang="en" href="https:/);
     assert.match(page, /hreflang="ar" href="https:/);
     assert.match(page, /href="\/nawaf-resume\.pdf"/);
   }
+  assert.equal(fetch('/about-portrait-360.webp').status, 404);
+  assert.equal(fetch('/about-portrait-720.webp').status, 404);
   const resume = fetch('/nawaf-resume.pdf');
   assert.equal(resume.status, 200);
   assert.equal(resume.headers.get('content-type'), 'application/pdf');

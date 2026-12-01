@@ -9,7 +9,7 @@ const records = Object.fromEntries(Object.entries(pages).map(([path, page]) => [
 records['/site.css'] = ['text/css; charset=utf-8', await text('src/site.css')];
 records['/about.css'] = ['text/css; charset=utf-8', await text('src/about.css')];
 records['/site.js'] = ['text/javascript; charset=utf-8', await text('src/site.js')];
-for (const image of ['riyadh.webp', 'portrait-desktop.webp', 'portrait-mobile.webp', 'portrait-cutout.webp', 'about-portrait-360.webp', 'about-portrait-720.webp', 'about-logo-tuwaiq.webp', 'about-logo-sdaia.webp', 'about-swimming.webp']) {
+for (const image of ['riyadh.webp', 'portrait-desktop.webp', 'portrait-mobile.webp', 'portrait-cutout.webp', 'about-logo-tuwaiq.webp', 'about-logo-sdaia.webp', 'about-swimming.webp']) {
   records['/' + image] = ['image/webp', (await readFile(file('src/' + image))).toString('base64')];
 }
 records['/about-logo-moe.svg'] = ['image/svg+xml', await text('src/about-logo-moe.svg')];
