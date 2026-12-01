@@ -503,34 +503,53 @@ html:has(.portrait-home)::-webkit-scrollbar { display: none; }
   .masthead .menu-toggle:not(.is-floating), .masthead noscript { display: none; }
 
   .hero {
-    grid-template-rows: 1fr auto 1fr;
-    align-items: center;
-    padding-block: 4.5rem clamp(2rem, 6svh, 5rem);
-    background: #55575c;
+    grid-template-rows: 1fr auto;
+    padding-block-end: clamp(2.25rem, 6svh, 5.5rem);
+    background: #45474c;
   }
   .hero-media {
-    inset-block: -10% 0;
-    inset-inline: auto clamp(2rem, 7vw, 9rem);
-    width: min(53vw, 89dvh);
+    inset-block: -12% 0;
+    inset-inline: 0;
+    width: min(66vw, 106svh);
+    margin-inline: auto;
   }
-  .hero-media img { object-position: 50% 32%; }
-  .hero::after { background: none; }
-  .hero-copy { grid-row: 2; max-width: 48%; }
-  .hero-copy h1 { font-size: clamp(3rem, 6vw, 7.5rem); }
+  .hero-media img { object-position: 50% 39%; }
+  .hero::after {
+    background: linear-gradient(to bottom, transparent 63%, #15161912 72%, #15161996 100%);
+  }
+  .hero-copy { align-self: end; max-width: 100%; }
+  .hero-copy h1 {
+    font-size: clamp(4rem, min(10vw, 13svh), 11rem);
+    text-shadow: 0 2px 10px #151619b3;
+  }
   .hero-details {
     position: absolute;
-    inset-block-start: 54%;
-    inset-inline-start: var(--gutter);
+    inset: 50% var(--gutter) auto;
+    grid-row: auto;
     grid-template-columns: auto auto;
+    justify-content: space-between;
+    transform: translateY(-50%);
   }
-  .hero:not(.motion-ready) .hero-details { inset-block: auto 7%; }
+  .hero-details .language-link {
+    border: 1px solid #ffffff54;
+    background: #ffffff0d;
+  }
+  .hero-details .language-link:is(:hover,:focus-visible) {
+    border-color: #ffffff91;
+    background: #ffffff20;
+  }
+  .hero-location {
+    padding-inline-start: .85rem;
+    border-inline-start: 2px solid #b6c0ff;
+  }
   .hero.motion-ready .hero-marquee {
-    inset-block-end: 11%;
-    font-size: clamp(5rem, min(12vw, 16svh), 13rem);
+    inset-block-end: 7%;
+    font-size: clamp(5rem, min(14vw, 18svh), 14rem);
+    text-shadow: 0 2px 12px #151619b3;
   }
   [dir="rtl"] .hero.motion-ready .hero-marquee {
-    inset-block-end: 8%;
-    font-size: clamp(4.5rem, min(11vw, 14svh), 11rem);
+    inset-block-end: 4%;
+    font-size: clamp(4.5rem, min(13vw, 16svh), 13rem);
   }
 }
 
