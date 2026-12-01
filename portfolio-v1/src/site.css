@@ -242,17 +242,18 @@ noscript nav { flex-wrap: wrap; }
   align-items: end;
   grid-template-rows: 1fr auto;
   row-gap: .35rem;
-  background: radial-gradient(ellipse at 62% 38%, #49494b, #333436 74%);
+  background: radial-gradient(ellipse at 51% 43%, #636366, #424346 75%);
 }
 .hero-media {
-  inset: -16% 0 0 auto;
-  width: min(66%, 75svh);
-  mask-image: linear-gradient(to right, transparent, #000 24%);
+  inset: -11% 0 0;
+  margin-inline: auto;
+  width: min(75%, 96svh);
+  mask-image: linear-gradient(to right, transparent, #000 18% 82%, transparent);
 }
-.hero-media img { object-position: 50% 40%; }
+.hero-media img { object-position: 50% 43%; }
 .hero::after {
   background:
-    linear-gradient(0deg, #101217 0%, #101217d9 16%, #10121770 30%, transparent 62%),
+    linear-gradient(0deg, #101217f5 0%, #101217a0 17%, #10121725 40%, transparent 64%),
     linear-gradient(180deg, #b1b4bc20, transparent 48%);
 }
 .hero-copy { max-width: 100%; }
@@ -308,7 +309,7 @@ noscript nav { flex-wrap: wrap; }
 @media (max-width: 730px), (max-aspect-ratio: 1/1) {
   .portrait-home .masthead { background: linear-gradient(#141517a0, transparent); }
   .hero { padding-bottom: clamp(1.45rem, 5svh, 3.5rem); }
-  .hero-media { inset: -22% 0 0; width: auto; mask-image: none; }
+  .hero-media { inset: -24% 0 0; width: auto; mask-image: none; }
   .hero-media img { object-position: 50% 43%; }
   .hero::after {
     background:
@@ -336,12 +337,12 @@ noscript nav { flex-wrap: wrap; }
   .hero.motion-ready .hero-marquee {
     display: block;
     position: absolute;
-    inset: auto 0 27%;
+    inset: auto 0 16%;
     overflow: hidden;
     pointer-events: none;
     color: white;
     text-shadow: 0 2px 16px #141517a8, 0 0 4px #1415178c;
-    font-size: clamp(3.6rem, min(14vw, 17svh), 13rem);
+    font-size: clamp(3.6rem, min(15vw, 20svh), 15rem);
     letter-spacing: -.06em;
     line-height: 1;
   }
@@ -357,7 +358,7 @@ noscript nav { flex-wrap: wrap; }
 
 @media (max-width: 730px), (max-aspect-ratio: 1/1) {
   .hero.motion-ready .hero-marquee {
-    inset-block-end: 33%;
+    inset-block-end: 34%;
     font-size: clamp(4rem, min(23vw, 15svh), 9.5rem);
   }
   [dir="rtl"] .hero.motion-ready .hero-marquee {
@@ -464,3 +465,11 @@ html[data-welcome] main :is(.hero-copy, .hero-media img) {
 .profile-feature + .profile-feature { margin-block-start: 1.2rem; padding-block-start: 1.2rem; border-block-start: 1px solid var(--line); }
 .profile-detail { padding-block: 2rem 3.5rem; }
 #courses { scroll-margin-block-start: 1rem; }
+
+.masthead-links { display: none; }
+
+@media (min-width: 1024px) and (min-aspect-ratio: 6/5) {
+  .masthead-links { display: flex; gap: clamp(.9rem, 2.25vw, 2.5rem); }
+  .masthead-links a { white-space: nowrap; }
+  .masthead .menu-toggle:not(.is-floating), .masthead noscript { display: none; }
+}
