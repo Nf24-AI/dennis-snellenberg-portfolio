@@ -153,22 +153,18 @@ nav a:is(:hover,[aria-current]) { text-decoration: underline; text-underline-off
   line-height: 1.6;
 }
 .intro .intro-action {
-  gap: .9rem;
+  display: inline-grid;
+  place-items: center;
   justify-self: end;
-  padding: .35rem .4rem;
-  padding-inline-start: 1.15rem;
+  inline-size: clamp(7.5rem, 12vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: .7rem;
   background: var(--dark);
   border-color: var(--dark);
   color: var(--paper);
   font-weight: 500;
-}
-.intro-action svg {
-  inline-size: 2.55rem;
-  block-size: 2.55rem;
-  padding: .65rem;
-  border-radius: 50%;
-  background: #dfe4ff;
-  color: var(--dark);
+  text-align: center;
 }
 .intro .intro-action:is(:hover,:focus-visible) {
   background: var(--accent);
@@ -176,7 +172,6 @@ nav a:is(:hover,[aria-current]) { text-decoration: underline; text-underline-off
 }
 .intro-action:focus-visible { outline-color: var(--accent); }
 [dir="rtl"] .intro h2 { line-height: 1.35; letter-spacing: normal; max-inline-size: 19em; }
-[dir="rtl"] .intro-action svg { transform: scaleX(-1); }
 
 @media (min-width: 800px) {
   .intro { grid-template-columns: 1.65fr minmax(14rem, 1fr); align-items: end; }
