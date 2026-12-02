@@ -155,7 +155,12 @@
   .interest-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; clip-path: inset(0 0 100%); transition: clip-path .5s var(--ease), opacity .3s ease, visibility 0s linear .5s; }
   .interest-slide[data-active] { z-index: 1; opacity: 1; visibility: visible; clip-path: inset(0); transition-delay: 0s; }
   .interest-slide .interest-visual { min-block-size: 100%; }
-  .interest-ai-examples { padding: clamp(1.1rem, 2.5vw, 2rem); }
+  .interest-stage .interest-ai { display: grid; grid-template-rows: auto 1fr; }
+  .interest-stage .interest-ai-examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    padding: clamp(1.1rem, 2.5vw, 2rem);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .interest-inline.is-revealed { animation: interest-unmask .55s var(--ease) both; }
