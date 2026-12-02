@@ -148,7 +148,7 @@
 }
 
 @media (min-width: 900px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
-  .has-interest-stage .about-interests { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
+  .about-interests.has-interest-stage { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
   .has-interest-stage .interest-story { min-block-size: 45svh; align-content: center; }
   .has-interest-stage .interest-inline { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
   .has-interest-stage .interest-stage { display: grid; position: sticky; inset-block-start: 15svh; align-self: start; min-inline-size: 0; }
