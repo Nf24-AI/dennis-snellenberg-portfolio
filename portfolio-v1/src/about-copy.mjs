@@ -63,8 +63,16 @@ export const mindset = [
 ];
 
 export const interests = [
-  [['Artificial Intelligence', 'الذكاء الاصطناعي'], ['Exploring new models and practical uses for intelligent technology.', 'استكشاف النماذج الذكية والتقنيات الحديثة وتطبيقاتها العملية.']],
-  [['Building & Experimenting', 'البناء والتجربة'], ['Making digital projects to see how an idea works in practice.', 'بناء مشاريع رقمية لاختبار الأفكار وتحويلها إلى تجارب قابلة للاستخدام.']],
-  [['Continuous Learning', 'التعلّم المستمر'], ['Developing technical and professional skills and exploring unfamiliar subjects.', 'تطوير المهارات التقنية والمهنية واستكشاف مجالات جديدة.']],
-  [['Sports & Lifestyle', 'الرياضة ونمط الحياة'], ['Swimming and staying active help me make time for life beyond work.', 'أهتم بالسباحة والنشاط البدني والتوازن بين الحياة الشخصية والمهنية.']],
+  {
+    key: 'ai',
+    title: ['Artificial intelligence', 'الذكاء الاصطناعي'],
+    question: ['When is AI actually useful to the user?', 'متى يكون الذكاء الاصطناعي مفيدًا فعلًا للمستخدم؟'],
+    summary: ['I’m interested in how adding context to a request can turn a generic answer into something useful.', 'أهتم بكيف يمكن لإضافة السياق إلى الطلب أن تحوّل إجابة عامة إلى إجابة مفيدة.'],
+  },
+  {
+    key: 'web',
+    title: ['Web development', 'تطوير المواقع'],
+    question: ['What makes a website easy to use?', 'وش اللي يخلي الموقع أسهل في الاستخدام؟'],
+    summary: ['I pay attention to how layout, navigation, and transitions help users find their way on a phone or a laptop.', 'أتابع كيف يساعد ترتيب العناصر والتنقّل والانتقالات الزائر على الوصول لما يحتاجه في الجوال واللابتوب.'],
+  },
 ];

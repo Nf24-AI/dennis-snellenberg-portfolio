@@ -285,7 +285,7 @@ export function layout(page, path) {
   <meta property="og:url" content="${ar ? aboutAr : aboutEn}">
   <meta property="og:locale" content="${t('en_US', 'ar_SA')}">
   <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Nawaf Alshahri',alternateName:'نواف الشهري',url:aboutEn,alumniOf:{'@type':'CollegeOrUniversity',name:'King Khalid University'},sameAs:[profile]}).replaceAll('<', '\\u003c')}</script>` : ''}
-  <script src="/site.js" defer></script>
+  <script src="/site.js" defer></script>${about ? '<script src="/about.js" defer></script>' : ''}
 </head>
 <body${home ? ' class="portrait-home"' : ''}>
   ${home ? welcome : ''}
