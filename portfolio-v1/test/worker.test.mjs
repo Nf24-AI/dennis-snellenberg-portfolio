@@ -232,3 +232,18 @@ test('certificates and courses are reachable from both language menus', async ()
   }
   assert.equal(fetch('/about-logo-ammn.webp').headers.get('content-type'), 'image/webp');
 });
+
+test('the gallery includes the verified LinkedIn entries and public issuer links', async () => {
+  for (const prefix of ['', '/ar']) {
+    const page = await fetch(prefix + '/certificates').text();
+    assert.equal((page.match(/class="credential-verify"/g) || []).length, 3);
+    assert.equal((page.match(/class="tile-mark credential-image"/g) || []).length, 5);
+    assert.match(page, /Saudi Council of Engineers|الهيئة السعودية للمهندسين/);
+    assert.doesNotMatch(page, /IT GEEK/);
+    const about = await fetch(prefix + '/about').text();
+    assert.match(about, /February 8–12, 2026|8–12 فبراير 2026/);
+  }
+  for (const name of ['jira', 'tuwaiq', 'ibm-support', 'cisco', 'ibm-data']) {
+    assert.equal(fetch('/credential-' + name + '.webp').headers.get('content-type'), 'image/webp');
+  }
+});

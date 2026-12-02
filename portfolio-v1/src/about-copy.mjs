@@ -26,7 +26,7 @@ export const journey = [
   },
   {
     organization: ['Tuwaiq Academy', 'أكاديمية طويق'], logo: '/about-logo-tuwaiq.webp', type: ['Professional training', 'تدريب مهني'],
-    title: ['Agile & Scrum', 'أجايل وسكرم'],
+    title: ['Agile & Scrum', 'أجايل وسكرم'], period: ['February 8–12, 2026', '8–12 فبراير 2026'],
     summary: ['The Agile Scrum Master program deepened my interest in managing products and projects and helped me understand how teams prioritize, collaborate, and adapt.', 'عمّق برنامج Agile Scrum Master اهتمامي بإدارة المنتجات والمشاريع، وساعدني على فهم كيف ترتّب الفرق أولوياتها وتتعاون وتكيّف خططها.'],
     details: [
       ['Learned how to organize work in short cycles, reviewing progress, and adapting plans as teams learn.', 'تعلّمت تنظيم العمل في دورات قصيرة ومراجعة التقدّم وتكييف الخطة وفق ما يتعلّمه الفريق.'],
