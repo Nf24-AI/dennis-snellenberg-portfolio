@@ -182,3 +182,18 @@ test('About pages maintain the approved eight-section order in both languages', 
   assert.equal(resume.headers.get('content-type'), 'application/pdf');
   assert.equal(new TextDecoder().decode((await resume.bytes()).subarray(0, 5)), '%PDF-');
 });
+
+test('About shows two technical interests with localized visuals only', async () => {
+  for (const [route, lang] of [['/about', 'en'], ['/ar/about', 'ar']]) {
+    const html = await fetch(route).text();
+    assert.deepEqual([...html.matchAll(/data-interest="([^"]+)"/g)].map(match => match[1]), ['ai', 'web']);
+    assert.match(html, new RegExp('/about-site-' + lang + '-wide\\.webp'));
+    assert.match(html, new RegExp('/about-site-' + lang + '-phone\\.webp'));
+    assert.match(html, /src="\/about\.js"/);
+    assert.doesNotMatch(html, /about-(?:swimming|portrait)/);
+    assert.equal(fetch('/about-site-' + lang + '-wide.webp').status, 200);
+    assert.equal(fetch('/about-site-' + lang + '-phone.webp').status, 200);
+  }
+  assert.doesNotMatch(await fetch('/').text(), /src="\/about\.js"/);
+  assert.equal(fetch('/about-swimming.webp').status, 404);
+});

@@ -13,6 +13,33 @@ export function aboutPage(t, local, profile) {
     `).join('')}</ol>`;
   }
 
+  function interestVisual(key) {
+    if (key === 'ai') {
+      return `<figure class="interest-visual interest-ai">
+        <figcaption>${t('Illustrative AI comparison', 'مقارنة توضيحية بالذكاء الاصطناعي')}</figcaption>
+        <div class="interest-ai-examples">
+          <div>
+            <p class="interest-example-label">${t('General request', 'طلب عام')}</p>
+            <p>${t('Help me prepare for a meeting.', 'ساعدني أستعد لاجتماع.')}</p>
+            <p class="interest-example-answer">${t('Set an agenda, review the materials, and note your questions.', 'حدّد جدول الأعمال، وراجع المواد، وسجّل أسئلتك.')}</p>
+          </div>
+          <div>
+            <p class="interest-example-label">${t('Request with context', 'طلب مع سياق')}</p>
+            <p>${t('Draft a 15-minute agenda to rank three feature requests.', 'اقترح جدولًا من 15 دقيقة لترتيب ثلاثة طلبات تطوير.')}</p>
+            <p class="interest-example-answer">${t('3 min to state the goal, 7 to compare impact and effort, 5 to rank requests and record the decision.', '3 دقائق لتحديد الهدف، و7 لمقارنة الأثر والجهد، و5 لترتيب الطلبات وتوثيق القرار.')}</p>
+          </div>
+        </div>
+      </figure>`;
+    }
+    return `<figure class="interest-visual interest-web">
+      <div class="interest-screens">
+        <img class="interest-wide-screen" src="/about-site-${t('en', 'ar')}-wide.webp" width="1000" height="628" loading="lazy" decoding="async" alt="${t('The portfolio About page on a laptop', 'صفحة عني في البورتفوليو على اللابتوب')}">
+        <img class="interest-phone-screen" src="/about-site-${t('en', 'ar')}-phone.webp" width="390" height="780" loading="lazy" decoding="async" alt="${t('The same page with a single-column phone layout', 'الصفحة نفسها بتخطيط عمود واحد على الجوال')}">
+      </div>
+      <figcaption>${t('From the portfolio · Laptop and phone', 'من البورتفوليو · اللابتوب والجوال')}</figcaption>
+    </figure>`;
+  }
+
   return `
     <section id="about-introduction" class="wrap about-section about-intro" aria-labelledby="about-title">
       <div class="about-intro-copy">
@@ -62,38 +89,29 @@ export function aboutPage(t, local, profile) {
       ${rows(mindset, 'about-process')}
     </section>
     <section id="about-interests" class="wrap about-section" aria-labelledby="about-interests-title">
-      ${heading('about-interests-title', ['Beyond work', 'خارج إطار العمل'], ['Curiosity keeps me moving forward.', 'الفضول هو ما يدفعني إلى الاستمرار.'])}
+      ${heading('about-interests-title', ['What I explore', 'اهتماماتي التقنية'], ['How can technology be easier and more useful?', 'كيف تصير التقنية أسهل وأكثر فائدة للناس؟'])}
       <div class="about-interests">
-        <div class="about-interest-copy">
-          ${interests.map(([title, summary]) => `<div><h3>${t(...title)}</h3><p>${t(...summary)}</p></div>`).join('')}
+        <div class="interest-stories">
+          ${interests.map(({key,title,question,summary}) => `<article class="interest-story" data-interest="${key}">
+            <div class="interest-copy"><h3>${t(...title)}</h3><p class="interest-question">${t(...question)}</p><p>${t(...summary)}</p></div>
+            <div class="interest-inline">${interestVisual(key)}</div>
+          </article>`).join('')}
         </div>
-        <div class="about-photo-grid">
-          <figure class="about-interest-photo">
-            <img src="/riyadh.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="${t('Contemporary architecture in the King Abdullah Financial District in Riyadh', 'عمارة معاصرة في مركز الملك عبدالله المالي بالرياض')}">
-            <figcaption>${t('King Abdullah Financial District, Riyadh', 'مركز الملك عبدالله المالي، الرياض')}</figcaption>
-          </figure>
-          <figure class="about-interest-photo about-pool">
-            <img src="/about-swimming.webp" width="678" height="900" loading="lazy" decoding="async" alt="${t('An indoor swimming pool with lap lanes', 'مسبح داخلي بمسارات للسباحة')}">
-            <figcaption><a href="https://commons.wikimedia.org/wiki/File:Joaquin_F._Enriquez_Memorial_Complex_Indoor_Pool.jpg">${t('Swimming · Photo by Nhrjmhll', 'السباحة · تصوير Nhrjmhll')}</a></figcaption>
-          </figure>
+        <div class="interest-stage" aria-hidden="true">
+          ${interests.map(({key}, index) => `<div class="interest-slide" data-interest-slide="${key}"${index === 0 ? ' data-active' : ''}>${interestVisual(key)}</div>`).join('')}
         </div>
       </div>
-      <ul class="about-side-projects" role="list">
-        <li><a href="${local('/work/wordloop')}"><strong>WordLoop</strong><span>${t('A personal vocabulary and spaced-repetition project.', 'مشروع شخصي لتعلّم المفردات ومراجعتها بالتكرار المتباعد.')}</span></a></li>
-        <li><a href="${local('/work/atlas')}"><strong>Atlas</strong><span>${t('An experimental prototype exploring virtual workspaces.', 'نموذج تجريبي لاستكشاف بيئات العمل الافتراضية.')}</span></a></li>
-      </ul>
     </section>
     <section id="about-vision" class="about-section about-vision" aria-labelledby="about-vision-title">
       <div class="wrap">
-        ${heading('about-vision-title', ['My vision', 'رؤيتي'], ['Building at the intersection of technology, business, and intelligence.', 'أبني عند تقاطع التقنية والأعمال والذكاء الاصطناعي.'])}
-        <p>${t('I aspire to contribute to building meaningful products and technology-driven solutions that connect business understanding, technical capabilities, and artificial intelligence, while continuously learning, experimenting, and expanding my perspective.', 'أطمح إلى المساهمة في بناء منتجات وحلول تقنية ذات أثر حقيقي، تجمع بين فهم الأعمال والإمكانات التقنية والذكاء الاصطناعي، مع الاستمرار في التعلم والتجربة وتوسيع حدود معرفتي.')}</p>
-        <p class="about-vision-line">${t('Technology. Innovation. Impact.', 'تقنية. ابتكار. أثر.')}</p>
+        ${heading('about-vision-title', ['My vision', 'رؤيتي'], ['Start with the user’s needs.', 'البداية من احتياج المستخدم.'])}
+        <p>${t('I want to contribute to digital products shaped by users’ needs, business context, and technical execution. I’m interested in AI where it can solve a real problem or improve the user experience.', 'أطمح إلى المساهمة في تطوير منتجات رقمية تبدأ من فهم احتياج المستخدم، وتجمع بين فهم الأعمال والتنفيذ التقني. وأهتم بتوظيف الذكاء الاصطناعي حيث يساعد في حل مشكلة فعلية أو تحسين تجربة المستخدم.')}</p>
       </div>
     </section>
     <section id="about-connect" class="wrap about-section about-connect" aria-labelledby="about-connect-title">
       <div>
-        ${heading('about-connect-title', ['Get in touch', 'لنتواصل'], ['Let’s build something meaningful.', 'لنبنِ شيئًا ذا قيمة.'])}
-        <p>${t('Open to professional opportunities, meaningful collaborations, and new ideas.', 'منفتح على الفرص المهنية والتعاون والمشاريع والأفكار الجديدة.')}</p>
+        ${heading('about-connect-title', ['Get in touch', 'لنتواصل'], ['Let’s talk about what’s next.', 'خلّنا نتواصل.'])}
+        <p>${t('Open to professional opportunities and collaboration in product and project management, web development, and exploring AI applications.', 'منفتح على الفرص المهنية والتعاون في إدارة المنتجات والمشاريع الرقمية، وتطوير المواقع، واستكشاف تطبيقات الذكاء الاصطناعي.')}</p>
         <div class="about-contact-links">
           <a class="about-text-link" href="mailto:nawaf2100aa@gmail.com">${t('Email', 'البريد الإلكتروني')}</a>
           <a class="about-text-link" href="https://www.linkedin.com/in/nawaf-alshehri-pm">LinkedIn</a>
@@ -101,6 +119,6 @@ export function aboutPage(t, local, profile) {
           <a class="about-text-link" href="/nawaf-resume.pdf">${t('Resume (PDF)', 'السيرة الذاتية (PDF)')}</a>
         </div>
       </div>
-      <a class="action about-round" href="${local('/contact')}">${t('Let’s connect', 'لنتواصل')}</a>
+      <a class="action about-round" href="${local('/contact')}">${t('Contact me', 'تواصل معي')}</a>
     </section>`;
 }
