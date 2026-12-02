@@ -10,7 +10,7 @@ records['/site.css'] = ['text/css; charset=utf-8', await text('src/site.css')];
 records['/about.css'] = ['text/css; charset=utf-8', await text('src/about.css')];
 records['/about.js'] = ['text/javascript; charset=utf-8', await text('src/about.js')];
 records['/site.js'] = ['text/javascript; charset=utf-8', await text('src/site.js')];
-for (const image of ['riyadh.webp', 'portrait-desktop.webp', 'portrait-mobile.webp', 'portrait-cutout.webp', 'about-logo-tuwaiq.webp', 'about-logo-sdaia.webp', 'about-site-ar-wide.webp', 'about-site-ar-phone.webp', 'about-site-en-wide.webp', 'about-site-en-phone.webp']) {
+for (const image of ['riyadh.webp', 'portrait-desktop.webp', 'portrait-mobile.webp', 'portrait-cutout.webp', 'about-logo-tuwaiq.webp', 'about-logo-ammn.webp', 'about-logo-sdaia.webp', 'about-site-ar-wide.webp', 'about-site-ar-phone.webp', 'about-site-en-wide.webp', 'about-site-en-phone.webp']) {
   records['/' + image] = ['image/webp', (await readFile(file('src/' + image))).toString('base64')];
 }
 records['/about-logo-moe.svg'] = ['image/svg+xml', await text('src/about-logo-moe.svg')];

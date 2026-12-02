@@ -1,8 +1,9 @@
 export const sections = [
-  ['/about', 'About', 'نبذة عني'],
-  ['/experience', 'Experience', 'الخبرة'],
-  ['/work', 'Projects', 'المشاريع'],
-  ['/education', 'Qualifications', 'المؤهلات'],
+  ['/about', 'About', 'عني'],
+  ['/work', 'Work', 'الأعمال'],
+  ['/experience', 'Experience', 'الخبرات'],
+  ['/certificates', 'Certificates', 'الشهادات'],
+  ['/courses', 'Courses', 'الدورات'],
   ['/contact', 'Contact', 'التواصل'],
 ];
 
@@ -86,7 +87,13 @@ export const learning = [
   ['Cybersecurity', 'الأمن السيبراني', 'Cisco · Fundamentals', 'Cisco · الأساسيات'],
   ['Technical Support', 'الدعم الفني', 'IBM', 'IBM'],
   ['Web3', 'Web3', 'IT GEEK · Introduction to blockchain and decentralized technologies', 'IT GEEK · مقدمة في البلوك تشين والتقنيات اللامركزية'],
-  ['Get the most out of Jira', 'Get the most out of Jira', 'Atlassian · Learning path completion', 'Atlassian · شهادة إتمام المسار'],
+  ['Get the most out of Jira', 'Get the most out of Jira', 'Atlassian · Learning path completion · November 18, 2026', 'Atlassian · شهادة إتمام المسار · 18 نوفمبر 2026'],
+];
+
+export const jiraCourses = [
+  ['Get started quickly with Jira', 'Get started quickly with Jira', 'Atlassian · November 15, 2026', 'Atlassian · 15 نوفمبر 2026'],
+  ['Track your work effectively in Jira', 'Track your work effectively in Jira', 'Atlassian · November 18, 2026', 'Atlassian · 18 نوفمبر 2026'],
+  ['Personalize how you work in Jira', 'Personalize how you work in Jira', 'Atlassian · November 18, 2026', 'Atlassian · 18 نوفمبر 2026'],
 ];
 
 export const githubProfile = 'https://github.com/Nf24-AI';

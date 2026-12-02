@@ -1,8 +1,8 @@
 import { experience } from './copy.mjs';
 
 export const introduction = {
-  headline: ['Exploring technology. Connecting ideas. Building meaningful solutions.', 'أستكشف التقنية، وأربط الأفكار، وأبني حلولًا ذات قيمة.'],
-  summary: ['A Computer Science graduate working at the intersection of technology, business, product, and project management. My journey combines technical knowledge, practical experience, and a strong interest in artificial intelligence, driven by continuous learning and a curiosity for turning ideas into meaningful solutions.', 'خريج علوم الحاسب، أعمل عند تقاطع التقنية والأعمال وإدارة المنتجات والمشاريع. تجمع رحلتي بين المعرفة التقنية والتجارب العملية والاهتمام بالذكاء الاصطناعي، مع شغف مستمر بالتعلم واستكشاف الأفكار وتحويلها إلى حلول قابلة للتطبيق.'],
+  headline: ['I manage digital products and connect business with technology.', 'أدير منتجات رقمية وأربط بين الأعمال والتقنية.'],
+  summary: ['I oversee the business and technical sides of AMN’s medical insurance product, from requirements to coordination with technical teams. I have a computer science background and an interest in AI and web development.', 'أتولى مسؤولية منتج التأمين الطبي في «أمّن» من جانبَي الأعمال والتقنية، من تحديد المتطلبات إلى التنسيق مع الفرق التقنية. خلفيتي في علوم الحاسب، وأهتم بالذكاء الاصطناعي وتطوير المواقع.'],
 };
 
 export const identity = [
@@ -15,7 +15,7 @@ export const identity = [
 const [amn, sawtak, ministry] = experience;
 export const journey = [
   {
-    organization: amn.employer, type: ['Current role', 'الدور الحالي'],
+    organization: amn.employer, logo: '/about-logo-ammn.webp', type: ['Current role', 'الدور الحالي'],
     title: ['Medical Product Management', 'إدارة منتج التأمين الطبي'],
     role: amn.role, period: amn.period, summary: amn.overview,
     details: [
