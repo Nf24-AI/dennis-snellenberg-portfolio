@@ -121,8 +121,6 @@
   border-color: var(--dark);
 }
 .about-round:is(:hover,:focus-visible) { background: var(--accent); border-color: var(--accent); outline-color: var(--accent); }
-.about-contact-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-block-start: .55rem; }
-.about-text-link { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--accent); text-underline-offset: .22em; }
 
 @media (min-width: 540px) {
   .about-identity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,6 +1,6 @@
 import { introduction, identity, journey, capabilities, mindset, interests } from './about-copy.mjs';
 
-export function aboutPage(t, local, profile) {
+export function aboutPage(t, local, actions) {
   const number = index => String(index + 1).padStart(2, '0');
   const heading = (id, label, title) => `<header class="about-heading" data-reveal>
     <p class="kicker">${t(...label)}</p>
@@ -112,12 +112,7 @@ export function aboutPage(t, local, profile) {
       <div>
         ${heading('about-connect-title', ['Get in touch', 'لنتواصل'], ['Let’s talk about what’s next.', 'خلّنا نتواصل.'])}
         <p>${t('Open to professional opportunities and collaboration in product and project management, web development, and exploring AI applications.', 'منفتح على الفرص المهنية والتعاون في إدارة المنتجات والمشاريع الرقمية، وتطوير المواقع، واستكشاف تطبيقات الذكاء الاصطناعي.')}</p>
-        <div class="about-contact-links">
-          <a class="about-text-link" href="mailto:nawaf2100aa@gmail.com">${t('Email', 'البريد الإلكتروني')}</a>
-          <a class="about-text-link" href="https://www.linkedin.com/in/nawaf-alshehri-pm">LinkedIn</a>
-          <a class="about-text-link" href="${profile}">GitHub</a>
-          <a class="about-text-link" href="/nawaf-resume.pdf">${t('Resume (PDF)', 'السيرة الذاتية (PDF)')}</a>
-        </div>
+        ${actions}
       </div>
       <a class="action about-round" href="${local('/contact')}">${t('Contact me', 'تواصل معي')}</a>
     </section>`;

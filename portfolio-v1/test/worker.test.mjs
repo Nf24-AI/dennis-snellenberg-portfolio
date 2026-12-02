@@ -197,3 +197,24 @@ test('About shows two technical interests with localized visuals only', async ()
   assert.doesNotMatch(await fetch('/').text(), /src="\/about\.js"/);
   assert.equal(fetch('/about-swimming.webp').status, 404);
 });
+
+test('About and Contact share the same prioritized contact links', async () => {
+  for (const prefix of ['', '/ar']) {
+    const [about, contact] = await Promise.all([fetch(prefix + '/about').text(), fetch(prefix + '/contact').text()]);
+    for (const group of ['primary', 'secondary']) {
+      const getLinks = html => [...html.match(new RegExp('<div class="contact-' + group + '">([\\s\\S]*?)</div>'))[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual(getLinks(about), getLinks(contact));
+      const [first, second] = getLinks(contact);
+      if (group === 'primary') {
+        assert.match(first, /^https:\/\/www\.linkedin\.com\/in\//);
+        assert.match(second, /^mailto:/);
+      } else {
+        assert.match(first, /^https:\/\/github\.com\//);
+        assert.equal(second, '/nawaf-resume.pdf');
+      }
+    }
+    const homeURL = prefix || '/';
+    assert.match(about, new RegExp('class="brand" href="' + homeURL + '"[^>]*>[^\n]*class="brand-home-label"'));
+    assert.ok(about.includes('class="footer-home" href="' + homeURL + '"'));
+  }
+});

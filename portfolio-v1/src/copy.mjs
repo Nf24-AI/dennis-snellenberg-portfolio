@@ -88,3 +88,16 @@ export const learning = [
   ['Web3', 'Web3', 'IT GEEK · Introduction to blockchain and decentralized technologies', 'IT GEEK · مقدمة في البلوك تشين والتقنيات اللامركزية'],
   ['Get the most out of Jira', 'Get the most out of Jira', 'Atlassian · Learning path completion', 'Atlassian · شهادة إتمام المسار'],
 ];
+
+export const githubProfile = 'https://github.com/Nf24-AI';
+
+export const contactLinks = {
+  primary: [
+    { href: 'https://www.linkedin.com/in/nawaf-alshehri-pm', label: ['LinkedIn', 'LinkedIn'] },
+    { href: 'mailto:nawaf2100aa@gmail.com', label: ['Email', 'البريد الإلكتروني'] },
+  ],
+  secondary: [
+    { href: githubProfile, label: ['GitHub', 'GitHub'] },
+    { href: '/nawaf-resume.pdf', label: ['Resume (PDF)', 'السيرة الذاتية (PDF)'] },
+  ],
+};
