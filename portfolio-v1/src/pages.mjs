@@ -1,7 +1,6 @@
 import { aboutPage } from './about.mjs';
-import { arabicProjects, experience, learning, sections, skills } from './copy.mjs';
+import { arabicProjects, experience, learning, contactLinks, githubProfile, sections, skills } from './copy.mjs';
 
-const profile = 'https://github.com/Nf24-AI';
 const projects = [
   {
     slug: 'khatwa',
@@ -59,6 +58,15 @@ const localized = (path, ar) => ar ? '/ar' + (path === '/' ? '' : path) : path;
 
 function primaryLink(path, label) {
   return `<a class="action" href="${path}">${label}</a>`;
+}
+
+function contactActions(t) {
+  return `<div class="contact-primary">
+    ${contactLinks.primary.map(({href, label}) => primaryLink(href, t(...label))).join('')}
+  </div>
+  <div class="contact-secondary">
+    ${contactLinks.secondary.map(({href, label}) => `<a href="${href}">${t(...label)}</a>`).join('')}
+  </div>`;
 }
 
 function makePages(ar) {
@@ -122,7 +130,7 @@ const pages = {
   '/about': {
     title: t('About Nawaf', 'عن نواف'),
     description: t('Meet Nawaf Alshahri and explore his journey through computer science, IT, AI, and the work of connecting business and technology.', 'تعرّف على نواف الشهري ورحلته في علوم الحاسب وتقنية المعلومات والذكاء الاصطناعي وإدارة المنتجات والمشاريع.'),
-    body: aboutPage(t, path => localized(path, ar), profile),
+    body: aboutPage(t, path => localized(path, ar), contactActions(t)),
   },
   '/work': {
     title: t('Selected work', 'أعمال مختارة'),
@@ -132,7 +140,9 @@ const pages = {
   '/contact': {
     title: t('Contact', 'التواصل'),
     description: t('Connect with Nawaf Alshehri in Riyadh about technology, product and project delivery.', 'تواصل مع نواف الشهري في الرياض حول التقنية والمنتجات وتسليم المشاريع.'),
-    body: `<section class="wrap inside contact"><p class="kicker">${t('Contact / Riyadh', 'التواصل / الرياض')}</p><h1>${t('Let’s talk', 'خلّنا نتواصل')}<span class="period">.</span></h1><p class="lede">${t('I’m interested in technical project delivery, product work, and collaborations that bring business and engineering teams together.', 'أهتم بتسليم المشاريع التقنية والعمل على المنتجات والتعاون الذي يجمع فرق الأعمال والهندسة.')}</p>${primaryLink(profile, t('Find me on GitHub', 'حسابي على GitHub'))}</section>`,
+    body: `<section class="wrap inside contact"><p class="kicker">${t('Contact / Riyadh', 'التواصل / الرياض')}</p><h1>${t('Let’s talk', 'خلّنا نتواصل')}<span class="period">.</span></h1><p class="lede">${t('I’m interested in technical project delivery, product work, and collaborations that bring business and engineering teams together.', 'أهتم بتسليم المشاريع التقنية والعمل على المنتجات والتعاون الذي يجمع فرق الأعمال والهندسة.')}</p>
+      ${contactActions(t)}
+    </section>`,
   },
 };
 
@@ -284,7 +294,7 @@ export function layout(page, path) {
   <link rel="alternate" hreflang="ar" href="${aboutAr}">
   <meta property="og:url" content="${ar ? aboutAr : aboutEn}">
   <meta property="og:locale" content="${t('en_US', 'ar_SA')}">
-  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Nawaf Alshahri',alternateName:'نواف الشهري',url:aboutEn,alumniOf:{'@type':'CollegeOrUniversity',name:'King Khalid University'},sameAs:[profile]}).replaceAll('<', '\\u003c')}</script>` : ''}
+  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Person',name:'Nawaf Alshahri',alternateName:'نواف الشهري',url:aboutEn,alumniOf:{'@type':'CollegeOrUniversity',name:'King Khalid University'},sameAs:[githubProfile]}).replaceAll('<', '\\u003c')}</script>` : ''}
   <script src="/site.js" defer></script>${about ? '<script src="/about.js" defer></script>' : ''}
 </head>
 <body${home ? ' class="portrait-home"' : ''}>
@@ -292,7 +302,7 @@ export function layout(page, path) {
   <div class="route-curtain" aria-hidden="true"><span>${home ? t('Home','الرئيسية') : page.title}</span></div>
   <a href="#main" class="skip">${t('Skip to content','انتقل إلى المحتوى')}</a>
   <header class="masthead">
-    <a class="brand" href="${localized('/',ar)}" aria-label="${t('NA. — Nawaf Alshehri home','الرئيسية — نواف الشهري')}">NA<span>.</span></a>
+    <a class="brand" href="${localized('/',ar)}" aria-label="${home ? t('NA. — Nawaf Alshehri home','الرئيسية — نواف الشهري') : t('Home','الرئيسية')}">NA<span>.</span>${home ? '' : `<small class="brand-home-label">${t('Home', 'الرئيسية')}</small>`}</a>
     <div class="masthead-actions">
       <nav class="masthead-links" aria-label="${t('Main navigation','التنقل الرئيسي')}">${nav}</nav>${home ? '' : language}
       <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-menu" hidden><span class="menu-toggle-label">${t('Menu','القائمة')}</span><span class="menu-toggle-icon" aria-hidden="true"></span></button>
@@ -308,7 +318,7 @@ export function layout(page, path) {
     </div>
   </dialog>
   <main id="main" tabindex="-1">${page.body}</main>
-  <footer class="footer" data-reveal>${about ? '' : `<div class="footer-cta"><p>${t('Have something in mind?','عندك فكرة؟')}</p><a href="${localized('/contact',ar)}">${t('Let’s talk','خلّنا نتواصل')}</a></div>`}<div><p>${t('Nawaf Alshehri · Riyadh','نواف الشهري · الرياض')}</p><a href="${profile}">GitHub</a></div></footer>
+  <footer class="footer" data-reveal>${about ? '' : `<div class="footer-cta"><p>${t('Have something in mind?','عندك فكرة؟')}</p><a href="${localized('/contact',ar)}">${t('Let’s talk','خلّنا نتواصل')}</a></div>`}<div><p>${t('Nawaf Alshehri · Riyadh','نواف الشهري · الرياض')}</p><a href="${githubProfile}">GitHub</a>${about ? `<a class="footer-home" href="${localized('/',ar)}">${t('Back to home', 'العودة إلى الرئيسية')}</a>` : ''}</div></footer>
 </body>
 </html>`;
 }
