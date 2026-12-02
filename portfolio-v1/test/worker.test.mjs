@@ -218,3 +218,17 @@ test('About and Contact share the same prioritized contact links', async () => {
     assert.ok(about.includes('class="footer-home" href="' + homeURL + '"'));
   }
 });
+
+test('certificates and courses are reachable from both language menus', async () => {
+  for (const prefix of ['', '/ar']) {
+    const html = await fetch(prefix + '/certificates').text();
+    assert.equal((html.match(/class="credential-card"/g) || []).length, 6);
+    const menu = html.match(/<dialog[\s\S]*?<nav[^>]*>([\s\S]*?)<\/nav>/)[1];
+    assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+      [prefix || '/', ...['/about', '/work', '/experience', '/certificates', '/courses', '/contact'].map(route => prefix + route)]);
+    const about = await fetch(prefix + '/about').text();
+    assert.match(about, /about-logo-ammn\.webp/);
+    assert.doesNotMatch(about, /Building meaningful solutions|وأبني حلولًا/);
+  }
+  assert.equal(fetch('/about-logo-ammn.webp').headers.get('content-type'), 'image/webp');
+});

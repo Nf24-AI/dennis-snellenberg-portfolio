@@ -1,5 +1,5 @@
 import { aboutPage } from './about.mjs';
-import { arabicProjects, experience, learning, contactLinks, githubProfile, sections, skills } from './copy.mjs';
+import { arabicProjects, experience, learning, jiraCourses, contactLinks, githubProfile, sections, skills } from './copy.mjs';
 
 const projects = [
   {
@@ -198,10 +198,39 @@ pages['/education'] = {
     </section>` + courseSection,
 };
 
+const credentialCards = `<section class="wrap work-section credential-grid" aria-label="${t('Certificates and professional learning', 'الشهادات والتعلّم المهني')}">
+  ${learning.map(([name, arabicName, info, arabicInfo], index) => `<article class="credential-card" data-pointer-preview data-reveal>
+    <div class="project-art credential-art" data-credential-tone="${index % 3}" aria-hidden="true">
+      <div class="tile-mark credential-cover">
+        <span>${t(info, arabicInfo).split(' · ')[0]}</span>
+        <strong>${t(name, arabicName)}</strong>
+      </div>
+    </div>
+    <div class="credential-caption">
+      <p class="kicker">${String(index + 1).padStart(2, '0')}</p>
+      <h2>${t(name, arabicName)}</h2>
+      <p>${t(info, arabicInfo)}</p>
+    </div>
+  </article>`).join('')}
+</section>
+<section class="wrap profile-detail">
+  ${primaryLink(localized('/education', ar), t('Academic and professional qualifications', 'المؤهلات الأكاديمية والمهنية'))}
+</section>`;
+
+pages['/certificates'] = {
+  title: t('Certificates', 'الشهادات'),
+  description: t('Selected training, course certificates, and completed learning paths.', 'مختارات من شهادات التدريب والدورات ومسارات التعلّم.'),
+  body: profileHeading(t('Certificates', 'الشهادات'), t('Training and completed learning paths in product delivery, technology and data.', 'تدريب ومسارات تعلّم في تسليم المنتجات والتقنية والبيانات.')) + credentialCards,
+};
+
 pages['/courses'] = {
   title: t('Courses', 'الدورات'),
   description: t('Training and course certificates across project delivery, data and technology.', 'التدريب وشهادات الدورات في إدارة المشاريع والبيانات والتقنية.'),
-  body: profileHeading(t('Courses', 'الدورات'), t('Training in project delivery, data and technology.', 'تدريب في إدارة المشاريع والبيانات والتقنية.')) + courseSection,
+  body: profileHeading(t('Courses', 'الدورات'), t('Training in project delivery, data and technology.', 'تدريب في إدارة المشاريع والبيانات والتقنية.')) + `
+    <section class="wrap profile-detail" aria-labelledby="jira-courses-heading">
+      <div class="section-head"><h2 id="jira-courses-heading">${t('Atlassian Jira courses', 'دورات Jira من Atlassian')}</h2></div>
+      ${profileItems(jiraCourses)}
+    </section>` + courseSection,
 };
 
 return pages;
@@ -267,7 +296,7 @@ export function layout(page, path) {
   const home = basePath === '/';
   const language = languageLink(pages[path] ? basePath : '/', ar);
   const navLink = ([href, english, arabic]) => {
-    const active = basePath === href || (href !== '/' && basePath.startsWith(href + '/'));
+    const active = basePath === href || (href !== '/' && basePath.startsWith(href + '/')) || (href === '/certificates' && basePath === '/education');
     return `<a href="${localized(href, ar)}"${active ? ' aria-current="page"' : ''}>${t(english, arabic)}</a>`;
   };
   const nav = sections.map(navLink).join('');

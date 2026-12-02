@@ -279,7 +279,7 @@ if ('PageRevealEvent' in window && 'CSSViewTransitionRule' in window) {
   });
 }
 
-const projectLinks = document.querySelectorAll('.project-link');
+const projectLinks = document.querySelectorAll('.project-link, [data-pointer-preview]');
 if (projectLinks.length) {
   const preview = document.createElement('div');
   preview.className = 'project-pointer-preview';
