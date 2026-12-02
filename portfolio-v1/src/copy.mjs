@@ -90,6 +90,47 @@ export const learning = [
   ['Get the most out of Jira', 'Get the most out of Jira', 'Atlassian · Learning path completion · November 18, 2026', 'Atlassian · شهادة إتمام المسار · 18 نوفمبر 2026'],
 ];
 
+export const linkedinCredentials = [
+  {
+    name: ['Get the most out of Jira', 'Get the most out of Jira'],
+    issuer: ['Atlassian', 'Atlassian'],
+    detail: ['Learning path completed November 18, 2026 · Learning summary', 'إتمام المسار في 18 نوفمبر 2026 · ملخص التعلّم'],
+    image: '/credential-jira.webp',
+  },
+  {
+    name: ['Professional membership', 'العضوية المهنية'],
+    issuer: ['Saudi Council of Engineers', 'الهيئة السعودية للمهندسين'],
+    detail: ['Computer Science Specialist', 'أخصائي علوم حاسب'],
+  },
+  {
+    name: ['Agile Scrum Master', 'Agile Scrum Master'],
+    issuer: ['Tuwaiq Academy', 'أكاديمية طويق'],
+    detail: ['Certificate of attendance · February 8–12, 2026', 'شهادة حضور · 8–12 فبراير 2026'],
+    image: '/credential-tuwaiq.webp',
+  },
+  {
+    name: ['Technical Support Basics', 'أساسيات الدعم الفني'],
+    issuer: ['IBM · Coursera', 'IBM · Coursera'],
+    detail: ['Issued December 2024', 'صدرت في ديسمبر 2024'],
+    image: '/credential-ibm-support.webp',
+    verify: 'https://www.coursera.org/account/accomplishments/verify/RDH2HA1OXY8R',
+  },
+  {
+    name: ['Introduction to Cybersecurity', 'مقدمة في الأمن السيبراني'],
+    issuer: ['Cisco Networking Academy', 'أكاديمية سيسكو للشبكات'],
+    detail: ['Issued December 2024', 'صدرت في ديسمبر 2024'],
+    image: '/credential-cisco.webp',
+    verify: 'https://www.credly.com/badges/5a7a39a2-5c74-4c88-b3b0-9a21ac58a988',
+  },
+  {
+    name: ['Data Fundamentals', 'أساسيات البيانات'],
+    issuer: ['IBM SkillsBuild · Student Ambassador Program', 'IBM SkillsBuild · برنامج سفراء الطلاب'],
+    detail: ['Issued November 2024', 'صدرت في نوفمبر 2024'],
+    image: '/credential-ibm-data.webp',
+    verify: 'https://www.credly.com/badges/cde355bd-5100-4659-b873-31e57a35bfcb',
+  },
+];
+
 export const jiraCourses = [
   ['Get started quickly with Jira', 'Get started quickly with Jira', 'Atlassian · November 15, 2026', 'Atlassian · 15 نوفمبر 2026'],
   ['Track your work effectively in Jira', 'Track your work effectively in Jira', 'Atlassian · November 18, 2026', 'Atlassian · 18 نوفمبر 2026'],

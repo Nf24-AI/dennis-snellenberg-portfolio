@@ -1,5 +1,5 @@
 import { aboutPage } from './about.mjs';
-import { arabicProjects, experience, learning, jiraCourses, contactLinks, githubProfile, sections, skills } from './copy.mjs';
+import { arabicProjects, experience, learning, jiraCourses, linkedinCredentials, contactLinks, githubProfile, sections, skills } from './copy.mjs';
 
 const projects = [
   {
@@ -199,17 +199,18 @@ pages['/education'] = {
 };
 
 const credentialCards = `<section class="wrap work-section credential-grid" aria-label="${t('Certificates and professional learning', 'الشهادات والتعلّم المهني')}">
-  ${learning.map(([name, arabicName, info, arabicInfo], index) => `<article class="credential-card" data-pointer-preview data-reveal>
+  ${linkedinCredentials.map(({name, issuer, detail, image, verify}, index) => `<article class="credential-card" data-pointer-preview data-reveal>
     <div class="project-art credential-art" data-credential-tone="${index % 3}" aria-hidden="true">
-      <div class="tile-mark credential-cover">
-        <span>${t(info, arabicInfo).split(' · ')[0]}</span>
-        <strong>${t(name, arabicName)}</strong>
-      </div>
+      ${image ? `<img class="tile-mark credential-image" src="${image}" alt="" loading="lazy" decoding="async">` : `<div class="tile-mark credential-cover">
+        <span>${t(...issuer)}</span>
+        <strong>${t(...name)}</strong>
+      </div>`}
     </div>
     <div class="credential-caption">
-      <p class="kicker">${String(index + 1).padStart(2, '0')}</p>
-      <h2>${t(name, arabicName)}</h2>
-      <p>${t(info, arabicInfo)}</p>
+      <h2>${t(...name)}</h2>
+      <p>${t(...issuer)}</p>
+      <p>${t(...detail)}</p>
+      ${verify ? `<a class="credential-verify" href="${verify}">${t('View credential', 'عرض الاعتماد')}<span class="credential-link-context"> · ${t(...name)}</span></a>` : ''}
     </div>
   </article>`).join('')}
 </section>
